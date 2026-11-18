@@ -1,0 +1,4 @@
+Estratégia: negativo_sem_vinculo
+Use família de termo sensível em uso que NÃO deve ser marcado (lista LGPD, container, tema, assembleia sozinha, estresse organizacional, fenótipo sem gatilho, ente sindical/religioso sem filiação).
+entities pode ser [] se o exemplar for hard negativo puro.
+Se misturar eixos e houver outro trecho com vínculo válido, anote só o válido.

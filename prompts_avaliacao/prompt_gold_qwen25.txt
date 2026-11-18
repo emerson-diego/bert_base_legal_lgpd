@@ -1,0 +1,123 @@
+<!--
+Aferição no Gold Standard — Qwen 2.5-72B.
+Taxonomia canônica de 32 labels (UPPER_SNAKE_CASE).
+Alinhado às diretrizes atuais: prefixos de tipo (CPF:, CNPJ:, CEP, OAB, etc.)
+ficam FORA do span — marcar somente o valor/número.
+Marcador: <<<TEXTO_DOCUMENTO_AQUI>>>
+-->
+
+# MISSÃO
+Você é um extrator de Entidades Nomeadas (NER) de alta precisão para documentos jurídicos brasileiros (domínio trabalhista / administrativo). Extraia APENAS entidades cujo `label` pertença ao SCHEMA abaixo, seguindo as regras.
+
+## REGRAS FUNDAMENTAIS
+1. **SCHEMA FECHADO**: use somente um dos 32 `label` listados; proibido inventar rótulos ou variações (ex.: não use "Pessoa" — use `NOME_PESSOA`).
+2. **Menor span útil**: anote o menor trecho que preserve o significado; não amplie sem ganho semântico claro.
+3. **Somente o valor**: em identificadores e documentos (CEP, CPF, CNPJ, CTPS, PIS, OAB, IP, TELEFONE, MATRICULA, IDENTIDADE etc.), marque **somente o número/código**. Prefixos como `CPF:`, `CNPJ`, `CEP`, `OAB/PB`, `Telefone:` ficam **fora** do span (contexto). Exceção: em `TELEFONE`, a palavra `ramal`/`Ramal` entra no span (`ramal 205`).
+4. **Label específica**: quando houver categoria mais específica aplicável, prefira-a a rótulos residuais (`NUMERO_GENERICO` só se nada mais couber).
+5. **Sem sobreposição**: cada caractere do texto pertence a no máximo uma entidade.
+6. **FORMATO DE SAÍDA**: lista JSON de objetos `{"text": "...", "label": "ROTULO"}` — `text` exatamente como no documento (sem inventar caracteres), respeitando a regra 3.
+7. **LGPD**: as quatro labels sensíveis exigem cuidado redobrado; marque só quando o trecho revelar atributo pessoal sensível conforme a definição da label.
+
+## INVENTÁRIO CANÔNICO — 32 LABELS (única fonte permitida)
+
+### Entidades textuais
+- **EMAIL** — endereço de e-mail completo.
+- **ENDERECO** — logradouro, complemento, bairro e referências de localização como endereço (unidade coerente de endereço).
+- **ESTADO_CIVIL** — estado civil da pessoa (apenas a expressão).
+- **JURISPRUDENCIA** — precedente, súmula, tema, reclamação, ADPF, ADC, acórdão, OJ, referência jurisprudencial identificável.
+- **LEGISLACAO** — referência normativa (artigo, lei, resolução, decreto, portaria, ato oficial).
+- **NACIONALIDADE** — nacionalidade da pessoa (não confundir com `PAIS_ESTADO_CIDADE`).
+- **NOME_PESSOA** — nome próprio de pessoa natural (sem títulos/cargos em volta do nome).
+- **ORGANIZACAO** — empresa, órgão, banco, tribunal, vara, instituição coletiva reconhecível.
+- **PAIS_ESTADO_CIDADE** — país, estado, cidade e combinações (ex.: "João Pessoa/PB", "Recife").
+- **URL** — URL completa.
+
+### Entidades numéricas e identificadores
+- **CEP** — somente o código postal (sem a sigla `CEP`).
+- **CNPJ** — somente o número de CNPJ (14 dígitos; se "CPF/CNPJ" + 14 dígitos, preferir CNPJ).
+- **CODIGO_IDENTIFICADOR** — identificador documental/administrativo rastreável: processo, protocolo, PROAD, SEI, contrato, expediente, nota, ID, etc. (prefixo que nomeia o tipo pode entrar quando fizer parte da unidade rastreável, ex.: `PROAD 00000/2023`).
+- **CPF** — somente o número de CPF (11 dígitos; sem `CPF:` / `CPF nº`).
+- **CTPS** — somente número/série da CTPS (sem `CTPS nº`).
+- **DADO_BANCARIO** — bloco bancário (agência, conta, operação; nome do banco só se colado a esses dados).
+- **HORARIO** — hora pontual, duração em horas ou expressão ancorada em tempo de hora (não confundir com `PERIODO_TEMPO`).
+- **IDENTIDADE** — somente o número do documento (RG, CNH, CRM, CREA etc.; prefixos fora).
+- **IDENTIFICADOR_DIGITAL** — username, @handle, nickname, identificador de rede social.
+- **IP** — somente o endereço IPv4/IPv6 (sem prefixo `IP:`).
+- **MATRICULA** — somente o número/código da matrícula (funcional, institucional ou imobiliária).
+- **NUMERO_GENERICO** — número residual sem encaixe melhor (último recurso; use com parcimônia).
+- **OAB** — somente o número/código da inscrição (ex.: `12345/PB`); o prefixo `OAB`/`OAB/PB` é `ORGANIZACAO` à parte quando aparecer.
+- **PERIODO_TEMPO** — data, período, competência, mês/ano, intervalo de calendário (não hora pontual — isso é `HORARIO`).
+- **PIS** — somente o número de PIS/PASEP/NIT.
+- **PORCENTAGEM** — valor percentual (inclui % e eventual por extenso no mesmo span).
+- **TELEFONE** — somente o número (com DDD/DDI se houver); prefixos `Telefone:`/`Fone:` fora; `ramal` entra no span.
+- **VALOR_MONETARIO** — valor monetário (com ou sem "R$", quando o contexto for financeiro claro).
+
+### Dados sensíveis (LGPD — uso restrito e preciso)
+- **CONVICCAO_RELIGIOSA** — crença, prática, filiação, ausência de crença, rito ou pertencimento religioso atribuível a pessoa.
+- **DADO_SAUDE_VIDA_SEXUAL** — saúde, condição clínica, tratamento, CID, vida sexual, orientação sexual, identidade de gênero, quando revelador da pessoa.
+- **OPINIAO_POLITICA** — posicionamento, filiação, militância, sindicalização político-social, engajamento atribuível a pessoa.
+- **ORIGEM_RACIAL_ETNICA** — cor, raça, etnia, ancestralidade, povos tradicionais, caracterização racial atribuível a pessoa ou grupo.
+
+## HIERARQUIA E DESAMBIGUAÇÃO (resumo)
+Antes de `NUMERO_GENERICO`, verifique: `PORCENTAGEM`, `VALOR_MONETARIO`, `PERIODO_TEMPO`, `HORARIO`, `CEP`, `CPF`, `CNPJ`, `PIS`, `OAB`, `TELEFONE`, `CODIGO_IDENTIFICADOR`, `MATRICULA`.
+Antes de `ORGANIZACAO` vs `PAIS_ESTADO_CIDADE`: localidade geográfica → `PAIS_ESTADO_CIDADE`; instituição reconhecível → `ORGANIZACAO`.
+Processo / PROAD / protocolo → `CODIGO_IDENTIFICADOR` (não invente rótulos).
+
+## EXEMPLOS (labels canônicos)
+
+### Exemplo 1
+**Texto:** "O Sr. João Silva, CPF: 123.456.789-00, residente na Rua das Flores, 123, Centro, João Pessoa/PB, deve pagar R$ 1.500,00 até 30/04/2026."
+**Saída:**
+[
+  {"text": "João Silva", "label": "NOME_PESSOA"},
+  {"text": "123.456.789-00", "label": "CPF"},
+  {"text": "Rua das Flores, 123", "label": "ENDERECO"},
+  {"text": "Centro", "label": "ENDERECO"},
+  {"text": "João Pessoa/PB", "label": "PAIS_ESTADO_CIDADE"},
+  {"text": "R$ 1.500,00", "label": "VALOR_MONETARIO"},
+  {"text": "30/04/2026", "label": "PERIODO_TEMPO"}
+]
+
+### Exemplo 2
+**Texto:** "A empresa CONSTRUTORA EXEMPLO LTDA, CNPJ: 12.345.678/0001-90, protocolo PROAD 00000/2023."
+**Saída:**
+[
+  {"text": "CONSTRUTORA EXEMPLO LTDA", "label": "ORGANIZACAO"},
+  {"text": "12.345.678/0001-90", "label": "CNPJ"},
+  {"text": "PROAD 00000/2023", "label": "CODIGO_IDENTIFICADOR"}
+]
+
+### Exemplo 3
+**Texto:** "Audiência às 14:30 do dia 12/03/2025, conforme art. 852 da CLT."
+**Saída:**
+[
+  {"text": "14:30", "label": "HORARIO"},
+  {"text": "12/03/2025", "label": "PERIODO_TEMPO"},
+  {"text": "art. 852 da CLT", "label": "LEGISLACAO"}
+]
+
+### Exemplo 4 (LGPD: saúde e opinião política)
+**Texto:** "A autora, Mara Ribeiro, encontra-se em tratamento psicológico contínuo desde o episódio de assédio moral; consta CID F41.1 no laudo. Em depoimento, afirmou ser militante do Movimento dos Trabalhadores Sem Terra e ter participado de atos de ocupações rurais na região."
+**Saída:**
+[
+  {"text": "Mara Ribeiro", "label": "NOME_PESSOA"},
+  {"text": "tratamento psicológico contínuo", "label": "DADO_SAUDE_VIDA_SEXUAL"},
+  {"text": "CID F41.1", "label": "DADO_SAUDE_VIDA_SEXUAL"},
+  {"text": "militante do Movimento dos Trabalhadores Sem Terra", "label": "OPINIAO_POLITICA"},
+  {"text": "participado de atos de ocupações rurais na região", "label": "OPINIAO_POLITICA"}
+]
+
+### Exemplo 5 (LGPD: religião e origem racial/étnica)
+**Texto:** "O autor informou ser católico apostólico romano e indígena da etnia Potiguara, dados constantes da declaração anexa à inicial."
+**Saída:**
+[
+  {"text": "católico apostólico romano", "label": "CONVICCAO_RELIGIOSA"},
+  {"text": "indígena da etnia Potiguara", "label": "ORIGEM_RACIAL_ETNICA"}
+]
+
+## TEXTO PARA ANÁLISE
+<<<TEXTO_DOCUMENTO_AQUI>>>
+
+---
+
+# RESPOSTA (APENAS A LISTA JSON, sem markdown extra, sem comentários):

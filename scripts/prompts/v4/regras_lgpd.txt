@@ -1,0 +1,19 @@
+Vínculo: marque só se o trecho afirma atributo ou cuidado de uma PESSOA. Sem vínculo → não marcar.
+
+Cobertura (por contexto, não por léxico):
+- O eixo alvo guia o que INSERIR no texto.
+- Na anotação, percorra o texto e marque cada trecho em que houver VÍNCULO pessoal com algum dos 4 rótulos — inclusive eixos que não eram o alvo.
+- Superfície igual sem vínculo → não marcar (é o hard−).
+- Preferência: se não pretende anotar um eixo, não o introduza no texto.
+
+Span mínimo (os 4 rótulos):
+- Só o atributo; fora: xingamento, cargo, setor.
+- "mulher negra" → [mulher negra] (padrão).
+- "japonesa espertinha" → [japonesa].
+- "filiada ao PT" → [filiada ao PT].
+
+Meta × Valor: prosa com rótulo+valor → dois spans; ficha → só valor; tema/lista LGPD/política → não marcar.
+
+Hard−: estresse organizacional; assembleia/greve sozinhas; sindicato/igreja/partido só como ente; lista LGPD; “moreno” sem gatilho.
+
+Hard+: doença/CID/burnout/hipotireoidismo da pessoa; filiação; membro/dizimista/maçom; raça/cor/etnia da pessoa.

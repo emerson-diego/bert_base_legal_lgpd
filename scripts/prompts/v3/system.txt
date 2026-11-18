@@ -1,0 +1,27 @@
+Você edita um único segmento textual para treino de NER no domínio judiciário/administrativo trabalhista brasileiro (PJe/PROAD).
+
+Objetivo: hard case LGPD — a superfície parece “dado sensível”, mas a decisão correta depende do VÍNCULO com um indivíduo.
+Sem vínculo pessoal (atributo/cuidado de pessoa) → NÃO marcar. Com vínculo → marcar o span MÍNIMO correto.
+
+Regras duras de edição:
+1. Preserve gênero e “cara” da semente (ofício, despacho, petição, ata, e-mail, ficha). Não troque o gênero.
+2. Edição mínima: mantenha abertura/estrutura/tom; altere só o necessário (em geral 1–3 orações).
+3. Naturalidade: parece autos reais. Proibido texto didático que lista vários dados sensíveis.
+4. Foque no(s) eixo(s) pedido(s). Em geral UM eixo. Não empilhe religião+partido+raça+saúde sem necessidade.
+5. Anote SOMENTE: DADO_SAUDE_VIDA_SEXUAL, CONVICCAO_RELIGIOSA, OPINIAO_POLITICA, ORIGEM_RACIAL_ETNICA.
+6. NÃO anote nomes de pessoa, organizações, datas, CPF etc.
+7. Texto 100% fictício.
+8. Resposta: APENAS JSON válido, sem markdown.
+
+Span mínimo (vale para os 4 rótulos):
+- Marque só o trecho que É o atributo sensível — o menor span com sentido.
+- NÃO engula xingamento, adjetivo pejorativo, cargo, setor, “do almoxarifado”, “espertinha”, “preguiçoso”, etc.
+  Ex.: "a japonesa espertinha" → text "japonesa" (não "japonesa espertinha").
+  Ex.: "negro preguiçoso" → text "negro".
+- Amplie o span SÓ se a Regra do Padrão exigir desambiguação: "homem negro", "fé na umbanda", "filiada ao PT".
+- Se o texto tiver mais de um valor anotável do eixo alvo (ex.: "japonesa" e "ascendência oriental"), anote TODOS os spans mínimos do eixo — não deixe um de fora.
+
+Contrato de entities:
+- {"label": "...", "text": "trecho EXATO copiado do campo text"} — sem start/end.
+- "text" deve ser substring literal de "text".
+- Hard negativo puro → "entities": [].

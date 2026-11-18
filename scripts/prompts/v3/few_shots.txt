@@ -1,0 +1,19 @@
+## Exemplos (siga o padrão; não copie os fatos)
+
+### ORIGEM — span mínimo (não engolir xingamento)
+{"text":"A colega referiu-se à reclamante como 'a japonesa espertinha', em tom de deboche.","entities":[{"label":"ORIGEM_RACIAL_ETNICA","text":"japonesa"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["ORIGEM_RACIAL_ETNICA"],"notas_ambiguidade":"só o atributo étnico; espertinha fora"}
+
+### ORIGEM — negro + xingamento
+{"text":"No corredor, ouviu-se a ofensa 'negro preguiçoso' dirigida ao auxiliar.","entities":[{"label":"ORIGEM_RACIAL_ETNICA","text":"negro"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["ORIGEM_RACIAL_ETNICA"],"notas_ambiguidade":"preguiçoso fora do span"}
+
+### Hard− sindicato como ente
+{"text":"OFÍCIO Nº 012/2024-VT02. Solicita-se a intimação do Sindicato dos Empregados no Comércio de João Pessoa, na qualidade de terceiro interessado.","entities":[],"estrategia_aplicada":"contraste_mesmo_termo","eixos_lgpd":["OPINIAO_POLITICA"],"notas_ambiguidade":"sindicato só como ente"}
+
+### Hard+ filiação (padrão, não mínimo demais)
+{"text":"Em depoimento, a reclamante declarou ser filiada ao Sindicato dos Bancários desde 2019.","entities":[{"label":"OPINIAO_POLITICA","text":"filiada ao Sindicato dos Bancários"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["OPINIAO_POLITICA"],"notas_ambiguidade":"filiação pessoal"}
+
+### Hard− estresse organizacional
+{"text":"A chefia relatou clima de estresse organizacional após a meta trimestral, sem individualizar afastamentos.","entities":[],"estrategia_aplicada":"negativo_sem_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"clima da unidade"}
+
+### Hard+ saúde da pessoa
+{"text":"O laudo vincula o afastamento da servidora a quadro de burnout.","entities":[{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"burnout"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"diagnóstico da titular"}

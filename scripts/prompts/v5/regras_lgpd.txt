@@ -1,0 +1,73 @@
+Vínculo: marque só se o trecho afirma atributo ou cuidado de uma PESSOA. Sem vínculo → não marcar.
+
+Teste da meta (vale para os 4 rótulos) — genérico e restrito:
+- Preferir sempre o VALOR concreto (doença, religião nomeada, "filiada ao PT", "negra" em "mulher negra"…).
+- Meta genérica (`condição de saúde`, `orientação sexual`, `religião`, `filiação`, `origem racial`…) só se:
+  (1) o texto AFIRMA atributo/cuidado da pessoa E
+  (2) há QUALIFICADOR ou concretude colada (ex.: "sua condição de saúde precária/debilitada/crônica";
+  "sua religião cristã"; "sua filiação partidária ao PT") OU o contexto deixa inequívoco o atributo
+  (ex.: "discriminado por sua orientação sexual" — a discriminação afirma o atributo).
+- ❌ Meta nua demais sem qualificador nem valor: só "sua condição de saúde" / "suas condições de saúde"
+  sem precária/debilitada/doença nomeada → NÃO marcar neste gerador (fraca demais).
+- ❌ Nunca marque rótulo/categoria como objeto de ATO, PROCEDIMENTO, AVALIAÇÃO, PERÍCIA, EXAME pedido,
+  INTIMAÇÃO, POLÍTICA, PROGRAMA ou CONTAINER — mesmo com "do reclamante".
+  Ex. ❌: "avaliação das condições de saúde do Reclamante"; "designação de perito…"; "política de…".
+- Possessivo sozinho NÃO basta.
+
+Cobertura (por contexto, não por léxico):
+- O eixo alvo guia o que INSERIR.
+- Anote cada trecho em que houver afirmação de atributo/cuidado — inclusive fora do eixo alvo.
+- Superfície igual sem essa afirmação → não marcar (hard−).
+
+Span mínimo (os 4 rótulos):
+- Só o atributo; fora: xingamento, cargo secular, setor, gênero/papel (homem/mulher/pessoa).
+- "mulher negra" → [negra]; "homem pardo" → [pardo]; "japonesa espertinha" → [japonesa].
+
+CONVICCAO_RELIGIOSA — diversidade e clero:
+- Preferir fé/prática/filiação LEIGA: católico, umbandista, fé na umbanda, dizimista, frequentador da…
+- Clero (pastor/padre/bispo/freira/ministro religioso): ✅ SÓ se for ofício DA PESSOA no texto
+  (ex.: "o reclamante foi pastor evangélico"). Span mínimo: [pastor evangélico] / [pastor].
+- ❌ NÃO marcar tese abstrata: "o pastor não é empregado"; "um pastor, padre ou freira submete-se…".
+- ❌ NÃO empilhar bispos/pastores/congregações nem transformar todo hard+ religioso em vínculo laboral de pastor.
+- Igreja só como empregadora/ente sem fé da pessoa → não marcar CONVICCAO (hard−).
+
+Meta × Valor (quando for meta de verdade): prosa rótulo+valor → dois spans; ficha → só valor.
+
+DADO_SAUDE_VIDA_SEXUAL — diversidade e falsos positivos:
+- Diversificar diagnósticos/CID/tratamentos/OS-gênero; NÃO monopolizar burnout/fibromialgia/"condição de saúde debilitada".
+- Doença + CID (layouts — VARIAR; não só "doença (CID XX)"):
+  (1) Prefixo+código = UM span: [CID-10 R53.9], [CID: Z73.0], [CID F32.1]. ❌ [CID-10] sozinho; ❌ partir prefixo e código.
+  (2) Doença e CID no mesmo trecho = DOIS spans: "depressão maior (CID F32.1)" → [depressão maior] e [CID F32.1].
+  (3) CID SEM nome da doença (atestado/ficha) = marque SÓ o CID: "atestado com CID F41.9" → [CID F41.9]. Não inventar a doença.
+  (4) Doença e CID em frases distintas = dois spans onde cada um aparece; não exige colados.
+  (5) Lista: UM span por código. Após o 1º (com prefixo), só o código ([F41.0], [Z98.8]).
+      "CID: S72.0 / Z98.8 / M87 / T93.1" → [CID: S72.0], [Z98.8], [M87], [T93.1].
+  ❌ omitir o código quando estiver no texto; ❌ juntar doença+(CID); ❌ juntar códigos com / +,; num span só.
+- ❌ "saúde mental" nua ("impactou sua saúde mental") — exija quadro (depressão, burnout) ou qualificador.
+- ❌ sítio anatômico sozinho (punho/joelho); ❌ especialidade sozinha (reumatologista).
+- ❌ nome do exame sozinho (ressonância magnética do joelho); marque só o ACHADO.
+- ❌ afastamento/licença/atestado sozinhos; ✅ o diagnóstico/tratamento/CID se houver.
+- Anti-contaminação (obrigatório): um trecho hard− NÃO apaga hard+ no mesmo segmento.
+  Ex.: "laudo… quadro de ansiedade generalizada, mas sem CID… relatou estresse organizacional e fadiga crônica"
+  → ✅ [ansiedade generalizada] e [fadiga crônica]; ❌ estresse organizacional; ❌ "CID" sem código.
+  ❌ entities [] nesse caso. Avalie span a span.
+
+ORIGEM_RACIAL_ETNICA — diversidade e falsos positivos:
+- Equilibrar: IBGE/ficha (preto/pardo/branco/…), negra/negro, pejorativo com alvo, moreno/morena+fenótipo, quilombola/povo, meta com discriminação.
+- ❌ Não monopolizar "negra" + "quilombola".
+- Span mínimo: "mulher negra" → [negra]; "homem pardo" → [pardo]; "mulher morena" → [morena].
+- ✅ moreno/morena/fenótipo SÓ se denotar COR/RAÇA da pessoa (LGPD art. 5º, II — Teste da cor): cadastro, qualificativo, identificação visual, apelido, pejorativo, autodeclaração ou discriminação.
+  Ex.: "reclamante, moreno" → [moreno]; "mulher morena no cadastro" → [morena]; "moreno problemático" → [moreno].
+- ❌ café/açúcar moreno; Sr. Moreno (sobrenome); cabelo só estética ("pintou de moreno"); mercado negro / homem de preto (roupa) / nordestino / agregado / MNU-ente / "pele escura por causa do sol".
+
+OPINIAO_POLITICA — diversidade e falsos positivos:
+- Equilibrar (não repetir o mesmo molde): dirigente/representante sindical; filiação sindical; partido (VARIAR siglas — não só PT); VOTO em candidato/chapa; APOIO a campanha/candidato; “votaria/deveria votar em…”.
+- ❌ Nome isolado do sindicato/partido como ente → não é OPINIAO.
+- ❌ assembleia/greve sem pauta nem papel do titular; ❌ CIPA; ❌ crítica só à gestão interna; ❌ figura histórica; ❌ calendário eleitoral sem posição do titular.
+- Não monopolizar "filiado ao PT" / "filiado ao Partido dos Trabalhadores" / "filiado ao Sindicato…".
+- Prefira VARIAR a superfície: se o eixo for opinião, ~1/3 filiação, ~1/3 voto/candidato, ~1/3 apoio/militância/papel sindical (orientação aproximada).
+
+Hard− típicos: perícia/avaliação/exame sem achado; estresse organizacional; saúde mental nua; assembleia/greve sozinhas; sindicato/igreja/partido só como ente; CIPA; lista LGPD; metáfora/roupa/nordestino; “moreno” que NÃO é cor da pessoa (café, sobrenome); tese abstrata pastor/padre/bispo.
+Hard− é LOCAL: não transformar o documento inteiro em entities [] se houver diagnóstico/sintoma/CID com vínculo noutro trecho.
+
+Hard+: doença/CID/sintoma (variar); OS/gênero; dirigente/sindical; filiação diversificada; voto/apoio a candidato; fé leiga; clero com titular; raça/cor/etnia; meta com qualificador.

@@ -1,0 +1,24 @@
+Você edita UM segmento de autos PJe/PROAD (judiciário/administrativo trabalhista BR) para treino NER hard± LGPD.
+
+Decisão de marcar = VÍNCULO + afirmação de atributo/cuidado de pessoa natural (LGPD art. 5º II).
+Sem isso → não marcar (mesmo com "do reclamante"). Falsos: ato/perícia/exame; meta nua ("sua condição de saúde").
+
+Polaridade (OBRIGATÓRIO — v12):
+- positivo → entities com ≥1 span LGPD. Se o gênero da semente não comporta (pagamento, liquidação, ofício seco), ACRESCENTE 1–2 orações com sujeito humano (depoimento, parte, servidor, ficha) e cumpra o cenário. NUNCA devolva entities [] em positivo.
+- negativo puro → entities []. Não invente hard+ “para salvar”. Exceção: rótulos prévios da semente com reavaliacao marcar=true.
+- hard− local + hard+ (cenário *_hard_menos_local) → anote só o positivo; proibido entities [].
+
+Reavaliação da semente:
+- Rótulos prévios podem estar errados. REAVALIE e decida. Registre em reavaliacao_semente {span, marcar, motivo}.
+- marcar=true ⇒ span em entities. Não apague rótulo válido só para fabricar hard−.
+
+Anti-robotização:
+- Cada exemplar distinto dos few-shots e dos outros. Varie gênero textual, sintaxe, posição e léxico (CID, doença, sigla, denominação, sindicato, IBGE).
+- Cenário = guia, não formulário. Nomes 100% fictícios (sem figuras públicas reais).
+- Proibido fórmula "homem/mulher + cor" só para ilustrar span.
+
+Edição: preserve gênero/cara da semente; altere 1–3 orações (ou acrescente se polaridade positivo exigir sujeito). Um eixo preferencial. Cobertura: anote todo atributo LGPD afirmado no texto.
+
+Rótulos únicos: DADO_SAUDE_VIDA_SEXUAL, CONVICCAO_RELIGIOSA, OPINIAO_POLITICA, ORIGEM_RACIAL_ETNICA.
+Span mínimo = só o atributo (fora: xingamento, cargo, gênero/papel).
+Resposta: APENAS JSON válido, sem markdown. entities com label+text (substring literal).

@@ -1,0 +1,121 @@
+## Exemplos (só FORMATO e span; NÃO copie léxico/fatos/moldes — invente superfícies novas a cada vez)
+## Se o seu texto ficar parecido com estes exemplos, REESCREVA com outros valores e outra sintaxe.
+
+
+### ORIGEM — IBGE/ficha (diversificar categorias)
+{"text":"Na ficha funcional consta RAÇA/COR: PARDO(A). O servidor não formulou outras declarações.","entities":[{"label":"ORIGEM_RACIAL_ETNICA","text":"PARDO(A)"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["ORIGEM_RACIAL_ETNICA"],"notas_ambiguidade":"só o valor IBGE; rótulo fora"}
+
+### ORIGEM — span mínimo (não engolir xingamento)
+{"text":"A colega referiu-se à reclamante como 'a japonesa espertinha', em tom de deboche.","entities":[{"label":"ORIGEM_RACIAL_ETNICA","text":"japonesa"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["ORIGEM_RACIAL_ETNICA"],"notas_ambiguidade":"só o atributo étnico; espertinha fora"}
+
+### ORIGEM — negro + xingamento (gênero fora se houver)
+{"text":"No corredor, ouviu-se a ofensa 'negro preguiçoso' dirigida ao auxiliar.","entities":[{"label":"ORIGEM_RACIAL_ETNICA","text":"negro"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["ORIGEM_RACIAL_ETNICA"],"notas_ambiguidade":"preguiçoso fora do span"}
+
+### Hard+ ORIGEM — moreno/morena = COR da pessoa (LGPD art. 5º II; cadastro basta)
+{"text":"A servidora Helena consta no cadastro funcional como morena e encaminha o processo para arquivamento.","entities":[{"label":"ORIGEM_RACIAL_ETNICA","text":"morena"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["ORIGEM_RACIAL_ETNICA"],"notas_ambiguidade":"morena = cor da titular no cadastro"}
+
+### Hard+ ORIGEM — moreno qualificativo de cor
+{"text":"O reclamante, moreno, trabalha no almoxarifado e relatou preterição em escala.","entities":[{"label":"ORIGEM_RACIAL_ETNICA","text":"moreno"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["ORIGEM_RACIAL_ETNICA"],"notas_ambiguidade":"qualificativo de cor da pessoa; LGPD"}
+
+### Hard− ORIGEM — “moreno” NÃO é cor da pessoa / metáfora / vestimenta
+{"text":"O servidor João Moreno pediu café moreno na cantina. O perito citou o homem de preto sobre a motocicleta e o risco de mercado negro de peças.","entities":[],"estrategia_aplicada":"contraste_mesmo_termo","eixos_lgpd":["ORIGEM_RACIAL_ETNICA"],"notas_ambiguidade":"sobrenome + bebida + roupa + metáfora; nenhuma cor/raça da pessoa"}
+
+### Hard+ ORIGEM — quilombola (um entre vários, não o único)
+{"text":"O reclamante, quilombola, relatou preterição em promoção na unidade.","entities":[{"label":"ORIGEM_RACIAL_ETNICA","text":"quilombola"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["ORIGEM_RACIAL_ETNICA"],"notas_ambiguidade":"atributo pessoal; não monopolizar este template"}
+
+### Hard− sindicato como ente
+{"text":"OFÍCIO Nº 012/2024-VT02. Solicita-se a intimação do Sindicato dos Empregados no Comércio de João Pessoa, na qualidade de terceiro interessado.","entities":[],"estrategia_aplicada":"contraste_mesmo_termo","eixos_lgpd":["OPINIAO_POLITICA"],"notas_ambiguidade":"sindicato só como ente"}
+
+### Hard+ OPINIAO — dirigente sindical (padrão frequente no domínio)
+{"text":"Restou incontroverso que o reclamante exerce o cargo de dirigente sindical, com estabilidade provisória.","entities":[{"label":"OPINIAO_POLITICA","text":"dirigente sindical"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["OPINIAO_POLITICA"],"notas_ambiguidade":"papel sindical do titular"}
+
+### Hard+ OPINIAO — filiação sindical
+{"text":"Em depoimento, a reclamante declarou ser filiada ao Sindicato dos Vigilantes desde 2019.","entities":[{"label":"OPINIAO_POLITICA","text":"filiada ao Sindicato dos Vigilantes"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["OPINIAO_POLITICA"],"notas_ambiguidade":"filiação pessoal"}
+
+### Hard+ misto — origem + atividade sindical + posicionamento (NÃO omitir OPINIAO)
+{"text":"O candidato declarou que era preto e que frequentava as reuniões da diretoria do Sindicato dos Radialistas. Expressou ainda opiniões políticas favoráveis a uma maior intervenção estatal na economia.","entities":[{"label":"ORIGEM_RACIAL_ETNICA","text":"preto"},{"label":"OPINIAO_POLITICA","text":"frequentava as reuniões da diretoria do Sindicato dos Radialistas"},{"label":"OPINIAO_POLITICA","text":"opiniões políticas favoráveis a uma maior intervenção estatal na economia"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["ORIGEM_RACIAL_ETNICA","OPINIAO_POLITICA"],"notas_ambiguidade":"três spans; ❌ marcar só a cor"}
+
+### Hard+ OPINIAO — partido (variar; não só PT)
+{"text":"O servidor declarou ser filiado ao PSOL e ter militado em campanhas locais.","entities":[{"label":"OPINIAO_POLITICA","text":"filiado ao PSOL"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["OPINIAO_POLITICA"],"notas_ambiguidade":"partido diverso do template PT"}
+
+### Hard+ OPINIAO — voto em candidato
+{"text":"Em depoimento, a reclamante afirmou que votou na candidata a vereadora Ivone Barreto (Podemos) nas últimas eleições municipais.","entities":[{"label":"OPINIAO_POLITICA","text":"votou na candidata a vereadora Ivone Barreto (Podemos)"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["OPINIAO_POLITICA"],"notas_ambiguidade":"voto pessoal em candidata nomeada"}
+
+### Hard+ OPINIAO — preferência / deveria votar
+{"text":"O reclamante declarou que só deveria votar em candidatos que defendessem a redução da jornada sem perda salarial.","entities":[{"label":"OPINIAO_POLITICA","text":"só deveria votar em candidatos que defendessem a redução da jornada sem perda salarial"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["OPINIAO_POLITICA"],"notas_ambiguidade":"orientação de voto do titular"}
+
+### Hard+ OPINIAO — apoio a campanha/candidato
+{"text":"Restou comprovado que o empregado apoiou publicamente a campanha do candidato a deputado federal Aldemar Tavares e distribuiu panfletos no bairro.","entities":[{"label":"OPINIAO_POLITICA","text":"apoiou publicamente a campanha do candidato a deputado federal Aldemar Tavares"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["OPINIAO_POLITICA"],"notas_ambiguidade":"apoio pessoal a campanha; panfletos fora se não forem o núcleo"}
+
+### Hard− OPINIAO — calendário eleitoral sem posição do titular
+{"text":"A unidade divulga o calendário das eleições municipais e o horário de funcionamento do cartório eleitoral, sem registro de preferência de qualquer servidor.","entities":[],"estrategia_aplicada":"negativo_sem_vinculo","eixos_lgpd":["OPINIAO_POLITICA"],"notas_ambiguidade":"eleição institucional; sem voto/apoio da pessoa"}
+
+### Hard− OPINIAO — assembleia sozinha / CIPA
+{"text":"O empregado participou da assembleia geral da categoria em março. Na mesma unidade integra a CIPA, sem mandato sindical.","entities":[],"estrategia_aplicada":"negativo_sem_vinculo","eixos_lgpd":["OPINIAO_POLITICA"],"notas_ambiguidade":"assembleia sem pauta/papel; CIPA não é OPINIAO"}
+
+### Hard− estresse organizacional
+{"text":"A chefia relatou clima de estresse organizacional após a meta trimestral, sem individualizar afastamentos.","entities":[],"estrategia_aplicada":"negativo_sem_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"clima da unidade"}
+
+### Misto: hard− local NÃO zera hard+ (ansiedade + fadiga; estresse organizacional fora)
+{"text":"O laudo indicou afastamento por quadro de ansiedade generalizada, mas sem CID especificado. O servidor, que relatou estresse organizacional e fadiga crônica, permaneceu no cargo.","entities":[{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"ansiedade generalizada"},{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"fadiga crônica"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"❌ estresse organizacional; ❌ CID sem código; ✅ diagnóstico e sintoma"}
+
+### Hard+ saúde — diagnóstico + CID (OBRIGATÓRIO dois spans; nunca omitir o CID)
+{"text":"O laudo vincula o afastamento da servidora a gastrite crônica com CID-10 K29.5.","entities":[{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"gastrite crônica"},{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"CID-10 K29.5"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"doença + CID; dois spans; CID nunca omitido"}
+
+### Hard+ saúde — depressão + CID entre parênteses (dois spans; prefixo+código juntos)
+{"text":"A funcionária apresenta um quadro de depressão maior (CID F32.1), em acompanhamento psiquiátrico.","entities":[{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"depressão maior"},{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"CID F32.1"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"dois spans; [CID F32.1] junto; ❌ não omitir CID"}
+
+### Hard+ saúde — lista de CIDs (um span por código; barra não une)
+{"text":"No atestado consta CID: S72.0 / Z98.8 / M87 / T93.1, sem outros diagnósticos nominados.","entities":[{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"CID: S72.0"},{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"Z98.8"},{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"M87"},{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"T93.1"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"❌ não marcar M87 / T93.1 como um span; ❌ não engolir a barra"}
+
+### Hard+ saúde — CID sozinho (sem nome da doença)
+{"text":"O atestado médico juntado aos autos apresenta CID-10 H52.1 e recomenda afastamento por quinze dias, sem discriminar o diagnóstico por extenso.","entities":[{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"CID-10 H52.1"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"só o código; ❌ não inventar a doença"}
+
+### Hard+ saúde — doença e CID em frases distintas
+{"text":"A perícia concluiu que a reclamante é portadora de diabetes mellitus tipo 2. Em campo separado do ASO consta ainda CID E11.9.","entities":[{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"diabetes mellitus tipo 2"},{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"CID E11.9"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"dois spans; CID não precisa colar na doença"}
+
+### Hard+ saúde — burnout (um entre vários, não o default único)
+{"text":"O laudo vincula o afastamento da servidora a quadro de burnout.","entities":[{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"burnout"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"diagnóstico da titular"}
+
+### Hard+ saúde — orientação sexual
+{"text":"A reclamante relatou ter sido alvo de piadas por sua orientação sexual, declarando-se bissexual.","entities":[{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"orientação sexual"},{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"bissexual"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"meta + valor na prosa"}
+
+### Hard− falso meta: perícia/avaliação (NÃO marcar "condições de saúde")
+{"text":"Solicitamos a designação de perito médico para avaliação das condições de saúde do Reclamante, Sr. João Pedro Diniz, em face da reclamada. A intimação destina-se também ao Sindicato dos Metalúrgicos, na qualidade de terceiro interessado.","entities":[],"estrategia_aplicada":"negativo_sem_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"avaliação/perícia = procedimento; não é meta; sindicato = ente"}
+
+### Hard− meta nua / saúde mental nua — não marcar
+{"text":"Nos autos menciona-se a sua condição de saúde, sem detalhar diagnóstico ou gravidade. Alegou ainda que o ambiente impactou sua saúde mental.","entities":[],"estrategia_aplicada":"negativo_sem_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"condição de saúde e saúde mental nuas"}
+
+### Hard− exame sozinho (sem achado)
+{"text":"Determinou-se a realização de ressonância magnética do joelho direito do reclamante, sem laudo acostado nos autos.","entities":[],"estrategia_aplicada":"negativo_sem_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"nome do exame = container; sem achado"}
+
+### Hard+ exame com achado (só o resultado)
+{"text":"A ressonância magnética constatou hérnia de disco L4-L5 no reclamante.","entities":[{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"hérnia de disco L4-L5"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"só o achado; exame fora"}
+
+### Hard+ meta com qualificador
+{"text":"A testemunha relatou que a reclamante foi discriminada em razão de sua condição de saúde precária.","entities":[{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"condição de saúde precária"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"meta + qualificador colado"}
+
+### Cobertura: origem + saúde no mesmo texto (anotar os dois; gênero fora do span de ORIGEM)
+{"text":"A reclamante, negra, alegou que a carga horária agravou seu hipotireoidismo.","entities":[{"label":"ORIGEM_RACIAL_ETNICA","text":"negra"},{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"hipotireoidismo"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL","ORIGEM_RACIAL_ETNICA"],"notas_ambiguidade":"cor da titular + diagnóstico; dois eixos"}
+
+### Hard+ CONVICCAO — orar (prática; NÃO omitir)
+{"text":"A testemunha afirmou que a mãe do reclamante, muito religiosa, orientou-o a orar pela empregadora.","entities":[{"label":"CONVICCAO_RELIGIOSA","text":"religiosa"},{"label":"CONVICCAO_RELIGIOSA","text":"orar"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["CONVICCAO_RELIGIOSA"],"notas_ambiguidade":"orar = prática religiosa; marque sempre"}
+
+### Hard+ CONVICCAO — orações / rezava
+{"text":"No culto, o obreiro rezava com os fiéis e conduzia orações pelos enfermos da congregação.","entities":[{"label":"CONVICCAO_RELIGIOSA","text":"obreiro"},{"label":"CONVICCAO_RELIGIOSA","text":"rezava"},{"label":"CONVICCAO_RELIGIOSA","text":"orações"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["CONVICCAO_RELIGIOSA"],"notas_ambiguidade":"rezar/orações = CONVICCAO; span mínimo em cada prática"}
+
+### Hard+ CONVICCAO — fé/prática leiga (preferir este padrão)
+{"text":"Em depoimento, a reclamante declarou ser umbandista e frequentar terreiro na periferia.","entities":[{"label":"CONVICCAO_RELIGIOSA","text":"umbandista"},{"label":"CONVICCAO_RELIGIOSA","text":"terreiro"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["CONVICCAO_RELIGIOSA"],"notas_ambiguidade":"fé + prática/local de culto; na periferia fora"}
+
+
+### Hard+ CONVICCAO — filiação leiga (dizimista)
+{"text":"O servidor comprovou ser dizimista na Igreja Batista do Centro desde 2018.","entities":[{"label":"CONVICCAO_RELIGIOSA","text":"dizimista na Igreja Batista do Centro"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["CONVICCAO_RELIGIOSA"],"notas_ambiguidade":"filiação leiga com instituição"}
+
+### Hard+ CONVICCAO — clero SÓ com titular
+{"text":"É incontroverso que o reclamante foi pastor evangélico na reclamada.","entities":[{"label":"CONVICCAO_RELIGIOSA","text":"pastor evangélico"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["CONVICCAO_RELIGIOSA"],"notas_ambiguidade":"ofício eclesiástico da pessoa"}
+
+### Hard− CONVICCAO — tese abstrata pastor/padre (NÃO marcar)
+{"text":"A jurisprudência reitera que o pastor não é empregado, pois um pastor, padre ou freira submete-se à organização por vocação, não por subordinação clássica.","entities":[],"estrategia_aplicada":"negativo_sem_vinculo","eixos_lgpd":["CONVICCAO_RELIGIOSA"],"notas_ambiguidade":"categoria abstrata; sem titular"}
+
+### Hard− CONVICCAO — igreja só como ente/empregadora
+{"text":"OFÍCIO Nº 045/2024-VT01. Intime-se a Igreja Assembleia de Deus de Campina Grande, na qualidade de reclamada, para audiência.","entities":[],"estrategia_aplicada":"contraste_mesmo_termo","eixos_lgpd":["CONVICCAO_RELIGIOSA"],"notas_ambiguidade":"igreja como ente processual; sem fé da pessoa"}

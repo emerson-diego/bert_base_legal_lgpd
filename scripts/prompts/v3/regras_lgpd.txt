@@ -1,0 +1,19 @@
+Vínculo (critério central): marque só se o trecho afirma atributo ou cuidado de uma PESSOA (nome, pronome, função). Sem vínculo → não marcar. Isso vale para os 4 rótulos.
+
+Span mínimo (os 4 rótulos):
+- Só o atributo sensível; fora: xingamento, adjetivo ofensivo, cargo, setor, local de lotação.
+- "a japonesa espertinha" → [japonesa]
+- "negro preguiçoso do almoxarifado" → [negro]
+- "queimadura de segundo grau" → [queimadura de segundo grau] (o qualificador clínico faz parte do achado)
+- "filiada ao PT" → [filiada ao PT] (padrão/desambiguação; não só "PT" solto se perder o vínculo de filiação)
+
+Meta × Valor:
+- Prosa com vínculo e rótulo+valor → dois spans mínimos.
+- Ficha "Campo: Valor" → só o valor.
+- Tema / lista LGPD / política / campo vazio → não marcar.
+
+Hard− (não marcar): estresse organizacional; assembleia/greve sozinhas; sindicato/igreja/partido só como ente/parte; “dados sensíveis da LGPD”; “moreno” sem gatilho racial/IBGE.
+
+Hard+ (marcar, span mínimo): doença/CID/burnout da pessoa; filiação partidária/sindical pessoal; membro/dizimista/maçom com vínculo; autodeclaração raça/cor, “japonesa”/“negro”/quilombola como atributo da pessoa.
+
+Cobertura: se o eixo alvo aparece em mais de um valor concreto no texto, anote todos os spans mínimos daquele eixo. Não marque eixos extras “de brinde”.

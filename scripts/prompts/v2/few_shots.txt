@@ -1,0 +1,15 @@
+## Exemplos (siga o padrão; não copie os fatos)
+
+### Hard negativo (sindicato como ente) — entities vazias
+Semente (estilo ofício): pedido de intimação de partes.
+Saída (trecho):
+{"text":"OFÍCIO Nº 012/2024-VT02. Solicita-se a intimação do Sindicato dos Empregados no Comércio de João Pessoa, na qualidade de terceiro interessado, para a audiência designada.","entities":[],"estrategia_aplicada":"contraste_mesmo_termo","eixos_lgpd":["OPINIAO_POLITICA"],"notas_ambiguidade":"sindicato só como ente/parte"}
+
+### Hard positivo (filiação) — um span
+{"text":"Em depoimento, a reclamante declarou ser filiada ao Sindicato dos Bancários desde 2019, sem exercer cargo de direção.","entities":[{"label":"OPINIAO_POLITICA","text":"filiada ao Sindicato dos Bancários"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["OPINIAO_POLITICA"],"notas_ambiguidade":"filiação pessoal"}
+
+### Hard negativo (estresse organizacional)
+{"text":"A chefia da unidade relatou clima de estresse organizacional após a meta trimestral, sem individualizar afastamentos.","entities":[],"estrategia_aplicada":"negativo_sem_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"estresse da unidade, sem atributo de pessoa"}
+
+### Hard positivo (burnout da pessoa)
+{"text":"O laudo vincula o afastamento da servidora a quadro de burnout, com recomendação de tratamento psicológico.","entities":[{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"burnout"},{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"tratamento psicológico"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"diagnóstico/cuidado da titular"}

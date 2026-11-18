@@ -1,0 +1,4 @@
+Estratégia: positivo_vinculo
+Construa superfície ambígua que, pelo contexto, TEM vínculo/atributo do titular e DEVE ser marcada.
+Pode incluir mais de um eixo LGPD no mesmo texto, se couber naturalmente.
+Evite prosa didática ou frase espelhada “é / não é”.

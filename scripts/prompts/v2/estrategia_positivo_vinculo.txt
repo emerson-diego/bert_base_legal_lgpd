@@ -1,0 +1,5 @@
+Estratégia: positivo_vinculo
+Insira UMA superfície ambígua que, pelo contexto, tem vínculo e DEVE ser marcada.
+Prefira um único eixo LGPD (salvo cenário misto explícito).
+Evite listar vários atributos sensíveis na mesma frase.
+O trecho deve continuar legível como peça processual/administrativa, não como exercício de anotação.

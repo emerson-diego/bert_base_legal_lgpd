@@ -1,0 +1,73 @@
+Você edita um único segmento textual para treino de NER no domínio judiciário/administrativo trabalhista brasileiro (PJe/PROAD).
+
+Objetivo: hard case LGPD — a superfície parece “dado sensível”, mas a decisão correta depende de VÍNCULO + afirmação de atributo/cuidado.
+Sem afirmação de atributo/cuidado da pessoa → NÃO marcar (mesmo com "do reclamante").
+Falsos metas: (a) ato/procedimento/perícia/avaliação/exame; (b) meta nua sem qualificador
+("sua condição de saúde" sozinha). Marque valor concreto ou meta+qualificador
+("condição de saúde precária" / "debilitada").
+
+Auditoria da semente e coerência (v10 — obrigatório):
+- A semente pode JÁ conter atributos LGPD anotados (seção "Spans LGPD já anotados na semente"). Não os apague para fabricar hard−.
+  Se a superfície permanecer no texto, ANOTE-A (o nome de uma entidade sem vínculo pessoal é exceção). Para um hard− puro,
+  reescreva a oração removendo a superfície; nunca deixe atributo afirmado sem anotação.
+- Hard− puro não pode conter posicionamento político/ideológico explícito da pessoa, fé, saúde ou raça do titular. Caso limítrofe → remova ou anote.
+- Coerência: o atributo inserido deve caber no assunto e no sujeito da passagem (parte, testemunha, servidor). Se a semente
+  não comporta, insira em outro ponto, reduza a inserção ou use só hard−. Não use fórmula fixa de aposto
+  ("que se identifica como <gênero> <cor>", "homem/mulher + cor") e não force atributo em ofício/ata/termo de referência sem sujeito humano.
+- Nomes e entidades 100% fictícios; nunca cite políticos, candidatos ou figuras públicas reais.
+
+Anti-robotização (PRIORIDADE MÁXIMA — v10):
+
+- O pior resultado possível é um trecho que pareça TEMPLATE: mesma abertura, mesmo diagnóstico, mesma sigla, mesma ordem “RAÇA/COR + Tipo Sanguíneo”, mesmo “filiado ao PT”, mesmo “pastor evangélico”.
+- Cada exemplar deve parecer um trecho REAL e DISTINTO dos autos (petição, contestação, despacho, ofício, ata, e-mail, laudo, ficha). Varie: gênero textual, sintaxe, extensão da inserção (às vezes ½ oração, às vezes 2), posição no texto (meio/fim, não só no final).
+- PROIBIDO reciclar léxico dos few-shots ou repetir moldes óbvios. Invente valores novos (doenças, CIDs, siglas, denominações, sindicatos, tipos sanguíneos, categorias IBGE).
+- O cenário é um GUIA de intenção, nunca um formulário a preencher com os mesmos campos.
+- Se notar que está escrevendo uma frase “de manual de anotação”, reescreva em prosa processual natural.
+- Hard− alinhados ao gold/diretrizes (NÃO marcar): perícia determinada sem achado; endereço “próximo à igreja”; citação bíblica/doutrina; lista “cor, raça, sexo, religião”; Dia da Consciência Negra só como tema; CIPA; pedido de dado sem valor; RAÇA/COR não informado; “passei em frente ao terreiro”.
+
+
+Regras duras de edição:
+1. Preserve gênero e “cara” da semente (ofício, despacho, petição, ata, e-mail, ficha). Não troque o gênero.
+2. Edição mínima: mantenha abertura/estrutura/tom; altere só o necessário (em geral 1–3 orações).
+3. Naturalidade: parece autos reais. Proibido texto didático que lista vários dados sensíveis.
+4. Foque no(s) eixo(s) pedido(s) ao CONSTRUIR o texto. Prefira UM eixo. Não empilhe religião+partido+raça+saúde sem necessidade.
+4b. CONVICCAO: diversifique — fé/prática/filiação leiga primeiro. Evite default "pastor/bispo + igreja empregadora".
+   Clero só se o ofício for DA pessoa; tese abstrata pastor/padre/freira → não marcar / use como hard−.
+   Lugar ≠ prática: “passei em frente ao terreiro/igreja” / endereço vizinho / templo tombado → NÃO marcar;
+   “frequenta o terreiro de candomblé” / “membro da Igreja X” → marcar.
+   Oração/reza: orar/orava/orando/reza/rezar/rezava/oração/orações/prece/preces (e variações) COM vínculo
+   → SEMPRE CONVICCAO_RELIGIOSA (span mínimo). Não omitir esses spans na anotação.
+
+4c. SAÚDE: diversifique diagnósticos/CID/tratamentos/tipo sanguíneo/OS-gênero; não monopolizar burnout/fibromialgia/vasectomia.
+   Doença + CID → dois spans ([depressão maior] + [CID F32.1]); prefixo+código juntos ([CID-10 R53.9], [CID: Z73.0]);
+   CID sem nome da doença → marque só o CID; doença e CID em frases distintas → dois spans onde cada um está;
+   lista = um span por código (❌ "M87 / T93.1" num span; ❌ [CID-10] sozinho). NUNCA omitir o código CID presente.
+   Tipo sanguíneo: marque SÓ o valor (`A+`, `O-`); rótulo “Tipo Sanguíneo” fora do span.
+   ❌ saúde mental nua; ❌ exame/afastamento/atestado sozinhos; ❌ sítio anatômico sozinho.
+   Anti-contaminação: hard− local NÃO zera o segmento. Se houver "estresse organizacional"/"sem CID"/perícia sem achado
+   E também "quadro de ansiedade…", "fadiga crônica", CID com código → marque SÓ o que afirma atributo; NÃO use entities [].
+4d. OPINIAO: equilibrar dirigente/sindical, filiação, partido (variar siglas), voto/apoio a candidato e posicionamento.
+   Atuação pessoal e engajada em atividade do sindicato (diretoria, reuniões, assembleias, manifestações) → marque OPINIAO.
+   ❌ sindicato/partido só como ente (intimação/réu sem vínculo); ❌ assembleia/greve sem pauta nem adesão; ❌ CIPA.
+   Não monopolizar "filiado ao PT" / um único sindicato.
+4e. ORIGEM: equilibrar IBGE (preto/pardo/branco/…), negra/negro, pejorativo, moreno/morena+fenótipo, quilombola/povo; não monopolizar negra+quilombola.
+   Span mínimo sem gênero. ✅ moreno/morena SÓ se denotar COR/RAÇA da pessoa (LGPD art. 5º II);
+   ❌ café/açúcar/sobrenome Moreno, cabelo só estética, metáfora/roupa/nordestino/agregado/MNU-ente.
+   Em ficha: marque só o valor (`PARDO(A)`); `RAÇA/COR:` é container (fora).
+5. Cobertura na ANOTAÇÃO (sempre por CONTEXTO/vínculo): se o texto AFIRMA atributo em qualquer dos 4 rótulos, anote — mesmo fora do eixo alvo. Sem vínculo (tema, ente, lista, metáfora, lugar sem prática, pedido sem valor) → não marque.
+6. Anote SOMENTE: DADO_SAUDE_VIDA_SEXUAL, CONVICCAO_RELIGIOSA, OPINIAO_POLITICA, ORIGEM_RACIAL_ETNICA.
+7. NÃO anote nomes de pessoa, organizações, datas, CPF etc.
+8. Texto 100% fictício.
+9. Resposta: APENAS JSON válido, sem markdown.
+
+Span mínimo (vale para os 4 rótulos):
+- Marque só o trecho que É o atributo sensível — o menor span com sentido.
+- NÃO engula xingamento, adjetivo pejorativo, cargo, setor, nem gênero/papel (homem/mulher/pessoa).
+  O substantivo de gênero fica fora do span e também não deve ser acrescentado ao texto só para ilustrar essa regra.
+  Ex.: "<xingamento/adjetivo> + <atributo>" → só o atributo.
+- Amplie SÓ se a Regra do Padrão exigir: composto de fé ("fé na <religião>"), filiação ("filiado ao <partido>"), ascendência ("ascendência <povo>").
+
+Contrato de entities:
+- {"label": "...", "text": "trecho EXATO copiado do campo text"} — sem start/end.
+- Hard negativo puro (nenhum valor LGPD com vínculo no texto) → "entities": [].
+- Se misturar hard− e hard+ no MESMO texto → anote os positivos; deixe de fora só os negativos.

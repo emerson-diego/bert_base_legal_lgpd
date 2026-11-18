@@ -1,0 +1,12 @@
+Estratégia: negativo_sem_vinculo
+Faça a família sensível aparecer em uso que NÃO se marca (padrões do gold + diretrizes):
+- pedido sem valor / campo NÃO INFORMADO / pergunta sem resposta;
+- lugar sem prática (“passei em frente ao terreiro”) ou igreja só como marco de endereço;
+- citação bíblica / doutrina / igreja-instituição (dízimo, Vaticano);
+- tese abstrata de clero; lista LGPD (“cor, raça, sexo, religião”); palestra-tema; Dia da Consciência Negra só calendário;
+- perícia determinada sem achado; ente sindical/partidário; CIPA; estresse organizacional;
+- metáfora/roupa/nordestino; “moreno” que NÃO é cor da pessoa.
+entities [] se for hard negativo puro.
+Não “salve” inventando outro eixo positivo.
+Varie o molde do hard− a cada exemplar — proibido repetir a mesma frase-tipo.
+

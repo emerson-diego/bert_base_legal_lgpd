@@ -1,0 +1,4 @@
+Estratégia: negativo_sem_vinculo
+Faça a família de termo sensível aparecer em uso que NÃO se marca: lista LGPD, container, tema, assembleia sozinha, estresse organizacional, fenótipo sem gatilho, ente sindical/religioso/partidário sem filiação.
+entities deve ser [] se for hard negativo puro.
+Não “salve” o exemplar inventando outro eixo positivo só para preencher entities.

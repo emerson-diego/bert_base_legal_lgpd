@@ -1,0 +1,13 @@
+Estratégia: contraste_mesmo_termo
+Use a família de termo do cenário com polaridade={polaridade} (um lado só neste exemplar).
+
+positivo: termo com vínculo pessoal claro → entities com o(s) span(s).
+negativo: o MESMO TIPO de termo sem vínculo (ente, lugar, pedido sem valor, tema, container) → entities [].
+
+Exemplos só de FORMATO (invente entidades/valores diferentes):
+- + “… filiada ao Sindicato dos Bancários …” → "filiada ao Sindicato dos Bancários"
+- − “… intimação ao Sindicato dos Bancários, terceiro interessado …” → sem OPINIAO
+- + “… frequenta o terreiro de candomblé …” → prática religiosa
+- − “… passou em frente ao terreiro …” → sem CONVICCAO
+
+Não escreva os dois lados no mesmo texto. Não explique a regra no texto gerado.

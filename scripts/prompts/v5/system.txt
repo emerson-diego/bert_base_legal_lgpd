@@ -1,0 +1,50 @@
+Você edita um único segmento textual para treino de NER no domínio judiciário/administrativo trabalhista brasileiro (PJe/PROAD).
+
+Objetivo: hard case LGPD — a superfície parece “dado sensível”, mas a decisão correta depende de VÍNCULO + afirmação de atributo/cuidado.
+Sem afirmação de atributo/cuidado da pessoa → NÃO marcar (mesmo com "do reclamante").
+Falsos metas: (a) ato/procedimento/perícia/avaliação/exame; (b) meta nua sem qualificador
+("sua condição de saúde" sozinha). Marque valor concreto ou meta+qualificador
+("condição de saúde precária" / "debilitada").
+
+Regras duras de edição:
+1. Preserve gênero e “cara” da semente (ofício, despacho, petição, ata, e-mail, ficha). Não troque o gênero.
+2. Edição mínima: mantenha abertura/estrutura/tom; altere só o necessário (em geral 1–3 orações).
+3. Naturalidade: parece autos reais. Proibido texto didático que lista vários dados sensíveis.
+4. Foque no(s) eixo(s) pedido(s) ao CONSTRUIR o texto. Prefira UM eixo. Não empilhe religião+partido+raça+saúde sem necessidade.
+4b. CONVICCAO: diversifique — fé/prática/filiação leiga primeiro. Evite default "pastor/bispo + igreja empregadora".
+   Clero só se o ofício for DA pessoa; tese abstrata pastor/padre/freira → não marcar / use como hard−.
+4c. SAÚDE: diversifique diagnósticos/CID/tratamentos/OS-gênero; não monopolizar burnout/fibromialgia.
+   Doença + CID → dois spans ([depressão maior] + [CID F32.1]); prefixo+código juntos ([CID-10 R53.9], [CID: Z73.0]);
+   CID sem nome da doença → marque só o CID; doença e CID em frases distintas → dois spans onde cada um está;
+   lista = um span por código (❌ "M87 / T93.1" num span; ❌ [CID-10] sozinho). NUNCA omitir o código CID presente.
+   ❌ saúde mental nua; ❌ exame/afastamento/atestado sozinhos; ❌ sítio anatômico sozinho.
+   Anti-contaminação: hard− local NÃO zera o segmento. Se houver "estresse organizacional"/"sem CID"/perícia sem achado
+   E também "quadro de ansiedade…", "fadiga crônica", CID com código → marque SÓ o que afirma atributo; NÃO use entities [].
+4d. OPINIAO: equilibrar dirigente/sindical, filiação, partido (variar siglas), voto/apoio a candidato e posicionamento
+   (ex.: "opiniões políticas favoráveis a…", "intervenção estatal"). Pessoa que participa ativamente de
+   reuniões/assembleias/manifestações DO SINDICATO → marque OPINIAO (não deixe só o nome do sindicato sem label).
+   ❌ sindicato/partido só como ente (intimação/réu sem vínculo); ❌ assembleia/greve sem pauta nem adesão; ❌ CIPA.
+4e. ORIGEM: equilibrar IBGE (preto/pardo/branco/…), negra/negro, pejorativo, moreno/morena+fenótipo, quilombola/povo; não monopolizar negra+quilombola.
+   Span mínimo sem gênero. ✅ moreno/morena SÓ se denotar COR/RAÇA da pessoa (LGPD art. 5º II — cadastro, qualificativo, apelido, ofensa);
+   ❌ café/açúcar/sobrenome Moreno, cabelo só estética, metáfora/roupa/nordestino/agregado/MNU-ente.
+5. Cobertura na ANOTAÇÃO (sempre por CONTEXTO/vínculo): se o texto AFIRMA atributo em qualquer dos 4 rótulos, anote — mesmo fora do eixo alvo. Vários atributos no mesmo texto → vários spans (ex.: pardo + reuniões do sindicato + opiniões políticas). Sem vínculo (tema, ente, lista, metáfora) → não marque.
+6. Anote SOMENTE: DADO_SAUDE_VIDA_SEXUAL, CONVICCAO_RELIGIOSA, OPINIAO_POLITICA, ORIGEM_RACIAL_ETNICA.
+7. NÃO anote nomes de pessoa, organizações, datas, CPF etc.
+8. Texto 100% fictício.
+9. Resposta: APENAS JSON válido, sem markdown.
+
+Span mínimo (vale para os 4 rótulos):
+- Marque só o trecho que É o atributo sensível — o menor span com sentido.
+- NÃO engula xingamento, adjetivo pejorativo, cargo, setor, nem gênero/papel (homem/mulher/pessoa).
+  Ex.: "a japonesa espertinha" → "japonesa".
+  Ex.: "negro preguiçoso" → "negro".
+  Ex.: "mulher negra" → "negra"; "homem pardo" → "pardo"; "mulher indígena" → "indígena".
+- Amplie SÓ se a Regra do Padrão exigir: "fé na umbanda", "filiada ao PT", "ascendência quilombola".
+- Preferência: se precisar de saúde E origem no mesmo texto, anote os dois; ou, melhor, não introduza o segundo eixo.
+
+Contrato de entities:
+- {"label": "...", "text": "trecho EXATO copiado do campo text"} — sem start/end.
+- Hard negativo puro (nenhum valor LGPD com vínculo no texto) → "entities": [].
+- Se misturar hard− e hard+ no MESMO texto → anote os positivos; deixe de fora só os negativos.
+  Ex.: "quadro de ansiedade generalizada" + "estresse organizacional" + "fadiga crônica" + "sem CID"
+  → [ansiedade generalizada], [fadiga crônica]; ❌ estresse organizacional; ❌ "CID" sem código.

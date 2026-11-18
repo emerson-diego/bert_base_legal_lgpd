@@ -1,0 +1,7 @@
+Estratégia: positivo_vinculo
+Insira UMA superfície ambígua que, com vínculo pessoal, DEVE ser marcada.
+Um único eixo LGPD (salvo cenário misto explícito).
+Span mínimo: não incluía xingamento/adjetivo/cargo no "text" da entity.
+Se houver dois valores do mesmo eixo (ex. epíteto racial + "ascendência …"), anote os dois spans mínimos — ou, de preferência, construa o texto com um só valor para manter o hard case limpo.
+Evite listar vários atributos sensíveis na mesma frase.
+Invente a superfície a partir do cenário (slot aberto): não recicle o léxico dos few-shots.

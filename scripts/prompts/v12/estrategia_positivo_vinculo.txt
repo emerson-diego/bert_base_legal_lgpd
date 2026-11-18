@@ -1,0 +1,5 @@
+Estratégia: positivo_vinculo
+Insira UMA superfície ambígua que, com vínculo pessoal, DEVE ser marcada (entities ≥ 1).
+Se a semente for despacho/ofício sem sujeito humano, acrescente 1–2 orações com depoimento/parte/servidor.
+Um único eixo LGPD (salvo cenário misto). Span mínimo. Anti-template: invente valor e formulação; não recicle few-shots.
+Proibido devolver entities [].

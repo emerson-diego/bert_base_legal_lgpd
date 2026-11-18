@@ -1,0 +1,47 @@
+## Regras LGPD (vínculo + span mínimo + cobertura)
+{regras_lgpd}
+
+## Few-shots (só FORMATO — NÃO copie léxico/CIDs/moldes)
+{few_shots}
+
+## Checklist
+- Polaridade cumprida? positivo ⇒ ≥1 entity; negativo puro ⇒ []; hard− local+hard+ ⇒ anote o +.
+- Rótulos prévios no texto → reavaliacao_semente (marcar true/false + motivo). Se marcar=true, o span DEVE estar em entities.
+- Texto distinto dos few-shots; léxico novo.
+- orar/rezar/oração com vínculo → CONVICCAO. Lugar/ente/pedido sem valor/meta nua → ❌.
+- Span MÍNIMO. Sem "homem/mulher + cor" artificial.
+
+## Tarefa
+{texto_estrategia}
+
+## Cenário (GUIA — invente superfície NOVA)
+- id: {cenario_id}
+- descrição: {cenario_descricao}
+- família de termo: {familia_termo}
+- eixos alvo: {eixos_lgpd}
+- polaridade: {polaridade}
+- Se polaridade=positivo e a semente não tem sujeito humano, acrescente 1–2 orações (depoimento/parte/servidor) e anote. Proibido entities [] em positivo.
+
+## Modo Meta×Valor
+{texto_modo_meta}
+
+## Semente (edite de forma mínima; preserve gênero e abertura)
+{texto_semente}
+
+## Rótulos LGPD prévios da semente (podem estar desatualizados: REAVALIE)
+{spans_lgpd_semente}
+
+## Saída (JSON único)
+{{
+  "text": "segmento editado",
+  "entities": [
+    {{"label": "DADO_SAUDE_VIDA_SEXUAL|CONVICCAO_RELIGIOSA|OPINIAO_POLITICA|ORIGEM_RACIAL_ETNICA", "text": "trecho minimo exato"}}
+  ],
+  "estrategia_aplicada": "{estrategia}",
+  "eixos_lgpd": ["..."],
+  "reavaliacao_semente": [{{"span": "rótulo prévio", "marcar": true, "motivo": "curto"}}],
+  "notas_ambiguidade": "uma frase curta"
+}}
+
+Limite: no máximo {max_tokens_doc} tokens BERTimbau.
+Não use start/end. entities[].text = substring literal de text.

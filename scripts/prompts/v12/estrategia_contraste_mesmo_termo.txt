@@ -1,0 +1,15 @@
+Estratégia: contraste_mesmo_termo
+Use a família de termo do cenário com polaridade={polaridade} (um lado só neste exemplar).
+
+positivo: termo com vínculo pessoal claro → entities com o(s) span(s). Se faltar sujeito na semente, acrescente 1–2 orações com pessoa. NUNCA entities [].
+negativo: o MESMO TIPO de termo sem vínculo (ente, lugar, pedido sem valor, tema, container) → entities [] (salvo reavaliação marcar=true da semente).
+
+Exemplos só de FORMATO (invente valores diferentes):
+- + “… filiada ao Sindicato dos Bancários …” → marcar
+- − “… intimação ao Sindicato dos Bancários …” → não marcar
+- + “… frequenta o terreiro …” / “… orar …” → marcar
+- − “… passou em frente ao terreiro …” → não marcar
+- + “Tipo Sanguíneo: O-” / “RAÇA/COR: PARDO(A)” → só o valor
+- − “apresente tipo sanguíneo” / citação bíblica → entities []
+
+Não escreva os dois lados no mesmo texto. Não explique a regra no texto gerado.

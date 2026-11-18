@@ -1,0 +1,50 @@
+## Semente (edite de forma mínima; preserve gênero e abertura)
+{texto_semente}
+
+## Tarefa
+{texto_estrategia}
+
+## Cenário (GUIA — invente a superfície; não trate como lista fechada de termos)
+- id: {cenario_id}
+- descrição: {cenario_descricao}
+- família de termo (orientação, não catálogo): {familia_termo}
+- eixos alvo (guia o que inserir; na anotação cubra tudo que restar no texto): {eixos_lgpd}
+- polaridade: {polaridade}
+- Lembrete v6: invente valores novos e realistas; NÃO copie few-shots nem repita sempre o mesmo molde.
+
+## Modo Meta×Valor
+{texto_modo_meta}
+
+## Regras LGPD (vínculo + span mínimo + cobertura)
+{regras_lgpd}
+
+## Few-shots (exemplos de FORMATO — não monopolize o léxico deles)
+{few_shots}
+
+## Checklist antes de responder
+- Superfície inventada e distinta dos few-shots? (evitar cópia lexical)
+- Candidato sensível: AFIRMA atributo/cuidado? Se não (avaliação/perícia/exame/política/ente) → ❌.
+- Meta genérica: só com qualificador/concretude (ex. "condição de saúde precária"); meta nua ("sua condição de saúde") → ❌ neste gerador.
+- "condições de saúde" / "religião" / "filiação" como objeto de ato processual → ❌.
+- CONVICCAO: preferir fé/prática leiga; pastor/padre/bispo só se for ofício DO titular; tese abstrata → ❌.
+- SAÚDE: diversificar diagnóstico/CID/OS; doença+CID → dois spans; CID pode vir SOZINHO (sem nome da doença) ou em outra frase; prefixo+código juntos ([CID-10 R53.9]); lista = 1 span/código; NUNCA omitir código presente; ❌ [CID-10] sem código; ❌ saúde mental nua; ❌ exame/afastamento sozinhos.
+- Hard− local ≠ entities []: se houver diagnóstico/sintoma/CID com vínculo, marque-os mesmo com "estresse organizacional"/"sem CID" no mesmo texto.
+- OPINIAO: equilibrar dirigente sindical / filiação / partido (variar siglas) / voto / posicionamento; ❌ ente isolado; ❌ assembleia/CIPA.
+- ORIGEM: equilibrar IBGE/negra/pejorativo/moreno+fenótipo/quilombola; span sem gênero; ✅ moreno/morena só se for COR/RAÇA da pessoa (LGPD); ❌ café/sobrenome/metáfora/roupa/nordestino.
+- Outro eixo com afirmação real de atributo? Anote também.
+- Span MÍNIMO (sem xingamento/cargo secular)?
+- Hard negativo puro → entities [].
+
+## Saída (JSON único)
+{{
+  "text": "segmento editado",
+  "entities": [
+    {{"label": "DADO_SAUDE_VIDA_SEXUAL|CONVICCAO_RELIGIOSA|OPINIAO_POLITICA|ORIGEM_RACIAL_ETNICA", "text": "trecho minimo exato"}}
+  ],
+  "estrategia_aplicada": "{estrategia}",
+  "eixos_lgpd": ["..."],
+  "notas_ambiguidade": "uma frase curta"
+}}
+
+Limite: no máximo {max_tokens_doc} tokens BERTimbau.
+Não use start/end. entities[].text = substring literal de text.

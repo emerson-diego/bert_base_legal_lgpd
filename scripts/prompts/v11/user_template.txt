@@ -1,0 +1,60 @@
+## Semente (edite de forma mínima; preserve gênero e abertura)
+{texto_semente}
+
+## Rótulos LGPD prévios da semente (podem estar desatualizados: REAVALIE e decida se marca)
+{spans_lgpd_semente}
+
+## Tarefa
+{texto_estrategia}
+
+## Cenário (GUIA — invente superfície NOVA; zero formulário fixo)
+- id: {cenario_id}
+- descrição: {cenario_descricao}
+- família de termo (orientação, não catálogo): {familia_termo}
+- eixos alvo (guia o que inserir; na anotação cubra tudo que restar no texto): {eixos_lgpd}
+- polaridade: {polaridade}
+- Anti-template v11: se a frase parecer exemplo de manual, reescreva em prosa processual distinta.
+- A inserção cabe no assunto e no sujeito do trecho? Se não, mude o ponto ou reduza. Nomes fictícios, sem figuras públicas reais.
+- Hard− do gold: citação religiosa, endereço perto de igreja, lista LGPD, perícia só determinada, tema/calendário racial → entities [] (não “salve”).
+
+
+## Modo Meta×Valor
+{texto_modo_meta}
+
+## Regras LGPD (vínculo + span mínimo + cobertura)
+{regras_lgpd}
+
+## Few-shots (só FORMATO/span — NÃO copie léxico, diagnósticos, siglas nem moldes)
+{few_shots}
+
+## Checklist antes de responder
+- Cada rótulo prévio da semente que permaneceu no texto foi reavaliado em reavaliacao_semente (marcar true/false + motivo)?
+- O texto parece autos reais e DISTINTO dos few-shots? (anti-robotização)
+- Léxico novo (doença/CID/sigla/sindicato/denominação/IBGE/RH) — não reciclado?
+- Candidato sensível: AFIRMA atributo/cuidado da pessoa? Lugar/ente/pedido sem valor/meta nua → ❌.
+- “Passei em frente ao terreiro/igreja” / “próximo à capela” (só endereço) → ❌ CONVICCAO.
+- orar/rezar/oração/orações/prece (e variações) com vínculo → ✅ CONVICCAO (não omitir).
+- Citação bíblica / dízimo-Vaticano / tese “o pastor não é empregado” / pergunta sem resposta → ❌.
+
+- Lista “cor, raça, sexo, religião” / palestra-tema / Consciência Negra só calendário → ❌.
+- Meta só com qualificativo; ato/perícia determinada sem achado → ❌.
+- SAÚDE: diversificar; tipo sanguíneo = só valor; doença+CID = regras de span; anti-contaminação.
+- OPINIAO: variar dirigente/filiação/partido/voto; ❌ ente isolado / CIPA.
+- ORIGEM: variar IBGE/moreno-cor/povo; ficha = só valor; NÃO INFORMADO / pedido sem valor → ❌.
+- Span MÍNIMO? Hard negativo puro → entities [].
+
+
+## Saída (JSON único)
+{{
+  "text": "segmento editado",
+  "entities": [
+    {{"label": "DADO_SAUDE_VIDA_SEXUAL|CONVICCAO_RELIGIOSA|OPINIAO_POLITICA|ORIGEM_RACIAL_ETNICA", "text": "trecho minimo exato"}}
+  ],
+  "estrategia_aplicada": "{estrategia}",
+  "eixos_lgpd": ["..."],
+  "reavaliacao_semente": [{{"span": "rótulo prévio", "marcar": true, "motivo": "curto"}}],
+  "notas_ambiguidade": "uma frase curta"
+}}
+
+Limite: no máximo {max_tokens_doc} tokens BERTimbau.
+Não use start/end. entities[].text = substring literal de text.

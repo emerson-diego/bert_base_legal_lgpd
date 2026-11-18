@@ -1,0 +1,18 @@
+# Ambientes e caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+# Proteção de dados (nenhum arquivo de dados ou log pode subir)
+*.jsonl
+*.jsonl.*
+*.bak*
+*.log
+*.log.*
+outputs/
+data/
+# IDEs
+.vscode/
+.idea/

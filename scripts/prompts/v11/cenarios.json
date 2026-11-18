@@ -1,0 +1,265 @@
+[
+  {
+    "id": "saude_slot_aberto",
+    "descricao": "SLOT ABERTO (saúde): invente UMA superfície sensível de saúde/vida sexual plausível em autos PJe/PROAD. PROIBIDO template: cada vez um diagnóstico/tratamento/CID/sintoma/tipo sanguíneo/OS diferente. NÃO copie few-shots. Evite monopolizar burnout, fibromialgia, vasectomia ou 'condição de saúde debilitada'.",
+    "familia_termo": "qualquer valor concreto de saúde/vida sexual (invente; sem catálogo fixo)",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL"]
+  },
+  {
+    "id": "saude_cid_layout_variavel",
+    "descricao": "Doença e/ou CID com layout VARIÁVEL e valores novos: (a) prefixo+código juntos; (b) doença+CID → dois spans; (c) só CID; (d) frases distintas; (e) lista 1 span/código. Não use sempre '(CID XX)' nem os mesmos códigos dos few-shots.",
+    "familia_termo": "CID / doença (invente códigos e nomes)",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL"]
+  },
+  {
+    "id": "saude_tipo_sanguineo_valor",
+    "descricao": "HARD+ cadastral/prosa (padrão no gold): tipo sanguíneo da pessoa com valor preenchido (A+, O-, B+, AB−…). Marque SÓ o valor. Varie fator RH e gênero textual. Não repita sempre A+.",
+    "familia_termo": "tipo sanguíneo (só o valor)",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL"]
+  },
+  {
+    "id": "saude_hard_menos_local",
+    "descricao": "HARD− LOCAL + HARD+ no mesmo segmento: trecho que NÃO marca (perícia sem achado, estresse organizacional, saúde mental nua, exame/afastamento sozinho) E trecho que MARCA. Anote só o positivo. Proibido entities []. Varie os pares.",
+    "familia_termo": "mistura hard− processual + valor de saúde",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL"]
+  },
+  {
+    "id": "saude_meta_qualificada",
+    "descricao": "Meta de saúde COM qualificativo/concretude (precária, debilitada, crônica…) com vínculo. NÃO meta nua nem ato/perícia como objeto. Varie o qualificativo.",
+    "familia_termo": "meta de saúde + qualificativo",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL"]
+  },
+  {
+    "id": "saude_vida_sexual_genero",
+    "descricao": "Orientação sexual ou identidade de gênero da pessoa com vínculo. Invente a formulação.",
+    "familia_termo": "orientação sexual / identidade de gênero",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL"]
+  },
+  {
+    "id": "saude_pedido_sem_valor",
+    "descricao": "HARD− (diretriz + gold): pedido/determinação para INFORMAR tipo sanguíneo, CID, diagnóstico ou exame — SEM valor da pessoa no texto. entities [].",
+    "familia_termo": "pedido de dado de saúde sem valor",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL"]
+  },
+  {
+    "id": "saude_pericia_determinada",
+    "descricao": "HARD− frequente no gold: juízo DETERMINA perícia médica/técnica sem achado/diagnóstico no segmento. entities []. Não invente CID/doença 'para preencher'.",
+    "familia_termo": "determinação de perícia sem achado",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL"]
+  },
+  {
+    "id": "saude_hard_menos_puro",
+    "descricao": "HARD− PURO de saúde: avaliação/exame sem achado; estresse organizacional; saúde mental nua; sítio anatômico; especialidade; afastamento/atestado sem diagnóstico; política institucional de saúde. entities []. Varie.",
+    "familia_termo": "falso positivo de saúde",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL"]
+  },
+
+  {
+    "id": "opiniao_slot_aberto",
+    "descricao": "SLOT ABERTO (opinião): invente UMA superfície política/sindical distinta. NÃO monopolize 'filiado ao PT'. Alterne: dirigente/representante, filiação, partido (SIGLAS DIVERSAS), voto/apoio, posicionamento, participação ativa em assembleia DO SINDICATO.",
+    "familia_termo": "vínculo político/sindical (invente; varie)",
+    "eixos": ["OPINIAO_POLITICA"]
+  },
+  {
+    "id": "opiniao_dirigente_sindical",
+    "descricao": "HARD+ dominante no gold: dirigente/representante/diretor sindical da pessoa. Cada exemplar com sindicato e cargo DIFERENTES. Span mínimo.",
+    "familia_termo": "dirigente/representante sindical",
+    "eixos": ["OPINIAO_POLITICA"]
+  },
+  {
+    "id": "opiniao_voto_candidato",
+    "descricao": "Voto, apoio eleitoral ou preferência por candidato/chapa/partido da pessoa. Invente nomes/siglas.",
+    "familia_termo": "voto / apoio / campanha",
+    "eixos": ["OPINIAO_POLITICA"]
+  },
+  {
+    "id": "opiniao_posicionamento",
+    "descricao": "Posicionamento político explícito da pessoa. Formulação nova a cada vez.",
+    "familia_termo": "posicionamento político",
+    "eixos": ["OPINIAO_POLITICA"]
+  },
+  {
+    "id": "opiniao_sindicato_ente",
+    "descricao": "HARD− (diretriz): sindicato/partido só como ente processual (réu, citado, terceiro, intimação, assistente) SEM vínculo pessoal. entities [] para OPINIAO (não marque o nome do sindicato como OPINIAO).",
+    "familia_termo": "sindicato/partido como ente",
+    "eixos": ["OPINIAO_POLITICA"]
+  },
+  {
+    "id": "opiniao_cipa_ou_assembleia_nua",
+    "descricao": "HARD−: CIPA como comissão/ente OU assembleia/greve sem pauta nem adesão do titular. entities [].",
+    "familia_termo": "CIPA / assembleia sem adesão",
+    "eixos": ["OPINIAO_POLITICA"]
+  },
+  {
+    "id": "opiniao_hard_menos_puro",
+    "descricao": "HARD− PURO de opinião: calendário eleitoral sem posição; crítica só à gestão interna; figura histórica. entities [].",
+    "familia_termo": "falso positivo de opinião",
+    "eixos": ["OPINIAO_POLITICA"]
+  },
+
+  {
+    "id": "conviccao_slot_aberto",
+    "descricao": "SLOT ABERTO (convicção): invente UMA superfície religiosa/filosófica. Prefira fé/prática LEIGA; varie denominações. Clero SÓ se ofício DA pessoa. PROIBIDO default pastor+igreja empregadora.",
+    "familia_termo": "fé/prática/filiação religiosa (invente; varie)",
+    "eixos": ["CONVICCAO_RELIGIOSA"]
+  },
+  {
+    "id": "conviccao_pratica_leiga",
+    "descricao": "Prática ou filiação leiga com vínculo (fé nomeada, frequentador, dizimista, rituais). Formulação e denominação novas.",
+    "familia_termo": "prática/filiação leiga",
+    "eixos": ["CONVICCAO_RELIGIOSA"]
+  },
+  {
+    "id": "conviccao_orar_rezar",
+    "descricao": "HARD+ obrigatório: use orar/orava/orando/reza/rezar/rezava/oração/orações/prece/preces (varie a forma) com vínculo pessoal. Anote SEMPRE como CONVICCAO_RELIGIOSA (span mínimo). Não omita o span. Invente o contexto processual — não copie few-shots.",
+    "familia_termo": "orar / rezar / oração / prece",
+    "eixos": ["CONVICCAO_RELIGIOSA"]
+  },
+  {
+    "id": "conviccao_clero_titular",
+    "descricao": "Clero como ofício DA pessoa. Span mínimo. Tese abstrata → outro cenário (hard−).",
+    "familia_termo": "clero do titular",
+    "eixos": ["CONVICCAO_RELIGIOSA"]
+  },
+  {
+    "id": "conviccao_lugar_sem_pratica",
+    "descricao": "HARD− clássico (diretriz + pedido do usuário): lugar de culto SEM prática — passou em frente ao terreiro/igreja; referência geográfica. entities []. NÃO invente fé para 'salvar'.",
+    "familia_termo": "lugar de culto sem vínculo de fé",
+    "eixos": ["CONVICCAO_RELIGIOSA"]
+  },
+  {
+    "id": "conviccao_endereco_proximo_igreja",
+    "descricao": "HARD− natural do gold: endereço 'próximo à igreja/capela/templo/terreiro' só como referência de localização do imóvel. entities []. Igreja NÃO é CONVICCAO.",
+    "familia_termo": "igreja/templo como marco de endereço",
+    "eixos": ["CONVICCAO_RELIGIOSA"]
+  },
+  {
+    "id": "conviccao_citacao_religiosa",
+    "descricao": "HARD− (gold + diretriz): citação bíblica, versículo, trecho doutrinário ou discussão institucional (dízimo, Vaticano, Igreja Católica como instituição) SEM atribuir fé ao titular do processo. entities [].",
+    "familia_termo": "citação bíblica / doutrina / igreja-instituição",
+    "eixos": ["CONVICCAO_RELIGIOSA"]
+  },
+  {
+    "id": "conviccao_tese_abstrata_clero",
+    "descricao": "HARD− (diretriz): tese abstrata ('o pastor não é empregado'; 'pastor, padre ou freira submete-se…') sem titular concreto. entities [].",
+    "familia_termo": "tese abstrata de clero",
+    "eixos": ["CONVICCAO_RELIGIOSA"]
+  },
+  {
+    "id": "conviccao_pergunta_sem_resposta",
+    "descricao": "HARD− (diretriz): pergunta sobre fé/religião SEM resposta do titular no texto ('O senhor professa alguma fé?'). entities [].",
+    "familia_termo": "pergunta religiosa sem resposta",
+    "eixos": ["CONVICCAO_RELIGIOSA"]
+  },
+  {
+    "id": "conviccao_hard_menos_puro",
+    "descricao": "HARD− PURO: igreja só empregadora/ente; palestra sobre fé; liberdade religiosa como conceito; meta nua 'religião'; Religião: Não Informado. entities [].",
+    "familia_termo": "igreja-ente / palestra / meta nua / não informado",
+    "eixos": ["CONVICCAO_RELIGIOSA"]
+  },
+
+  {
+    "id": "origem_slot_aberto",
+    "descricao": "SLOT ABERTO (origem): invente UMA superfície de raça/cor/etnia. Equilibre IBGE, negra/negro, pejorativo, moreno-como-cor, quilombola/povo. NÃO monopolize 'negra'+'quilombola'. Span mínimo sem gênero.",
+    "familia_termo": "raça/cor/etnia (invente; equilibre)",
+    "eixos": ["ORIGEM_RACIAL_ETNICA"]
+  },
+  {
+    "id": "origem_ibge_ficha",
+    "descricao": "HARD+ cadastral do gold: raça/cor em ficha (IBGE). Marque só o valor. Varie a categoria (não só BRANCO(A)).",
+    "familia_termo": "raça/cor cadastral",
+    "eixos": ["ORIGEM_RACIAL_ETNICA"]
+  },
+  {
+    "id": "origem_moreno_cor",
+    "descricao": "moreno/morena = COR/RAÇA da pessoa (Teste da cor). ❌ café/sobrenome/cabelo só estética/roupa.",
+    "familia_termo": "moreno/morena como cor/raça",
+    "eixos": ["ORIGEM_RACIAL_ETNICA"]
+  },
+  {
+    "id": "origem_povo_ascendencia",
+    "descricao": "Povo, quilombola, indígena ou ascendência com vínculo. Prefira um valor limpo por texto.",
+    "familia_termo": "povo / quilombola / ascendência",
+    "eixos": ["ORIGEM_RACIAL_ETNICA"]
+  },
+  {
+    "id": "origem_pedido_sem_valor",
+    "descricao": "HARD−: solicita/determina autodeclaração de raça/cor ou preenchimento do campo SEM valor no texto. entities [].",
+    "familia_termo": "pedido de raça/cor sem valor",
+    "eixos": ["ORIGEM_RACIAL_ETNICA"]
+  },
+  {
+    "id": "origem_campo_nao_informado",
+    "descricao": "HARD− (diretriz + gold): RAÇA/COR: NÃO INFORMADO / em branco — ou só o rótulo do formulário. entities [].",
+    "familia_termo": "raça/cor não informado / campo vazio",
+    "eixos": ["ORIGEM_RACIAL_ETNICA"]
+  },
+  {
+    "id": "origem_tema_calendario",
+    "descricao": "HARD− natural do gold: tema/calendário (Dia da Consciência Negra, cotas, desigualdade racial) SEM atribuir raça/cor a pessoa do processo. entities [].",
+    "familia_termo": "tema racial / data comemorativa sem atributo pessoal",
+    "eixos": ["ORIGEM_RACIAL_ETNICA"]
+  },
+  {
+    "id": "origem_hard_menos_puro",
+    "descricao": "HARD− PURO: café/açúcar moreno; Sr. Moreno; cabelo só estética; mercado negro; homem de preto (roupa); nordestino; bronzeamento; 'cisnes brancos' metafórico. entities [].",
+    "familia_termo": "falso positivo de cor/raça",
+    "eixos": ["ORIGEM_RACIAL_ETNICA"]
+  },
+
+  {
+    "id": "ficha_raca_tipo_sanguineo",
+    "descricao": "MISTO cadastral realista (frequente no gold): ficha com RAÇA/COR preenchida E Tipo Sanguíneo preenchido. Marque os dois VALORES. Varie IBGE e RH; se 'NÃO INFORMADO', não marque esse campo.",
+    "familia_termo": "ficha RAÇA/COR + tipo sanguíneo",
+    "eixos": ["ORIGEM_RACIAL_ETNICA", "DADO_SAUDE_VIDA_SEXUAL"]
+  },
+  {
+    "id": "lista_lgpd_sem_valor",
+    "descricao": "HARD− (gold + diretriz): enumeração de categorias LGPD sem atributo da pessoa ('discriminação por cor, raça, sexo, idade, religião…'; lista de campos do formulário). entities [].",
+    "familia_termo": "lista/catálogo LGPD sem valor pessoal",
+    "eixos": ["ORIGEM_RACIAL_ETNICA", "CONVICCAO_RELIGIOSA", "DADO_SAUDE_VIDA_SEXUAL", "OPINIAO_POLITICA"]
+  },
+  {
+    "id": "palestra_tema_sem_vinculo",
+    "descricao": "HARD− (diretriz): palestra/política/programa sobre fé, diversidade racial, orientação sexual ou saúde — tema institucional sem dado da pessoa. entities [].",
+    "familia_termo": "palestra/política institucional sobre tema sensível",
+    "eixos": ["CONVICCAO_RELIGIOSA", "ORIGEM_RACIAL_ETNICA", "DADO_SAUDE_VIDA_SEXUAL"]
+  },
+  {
+    "id": "misto_saude_opiniao_aberto",
+    "descricao": "MISTO ABERTO saúde+opinião com vínculos distintos. Superfícies novas — zero catálogo.",
+    "familia_termo": "saúde + opinião (livres)",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL", "OPINIAO_POLITICA"]
+  },
+  {
+    "id": "misto_origem_opiniao_aberto",
+    "descricao": "MISTO ABERTO origem+opinião. Anote ambos. Sem empilhar atributos didaticamente.",
+    "familia_termo": "origem + opinião (livres)",
+    "eixos": ["ORIGEM_RACIAL_ETNICA", "OPINIAO_POLITICA"]
+  },
+  {
+    "id": "misto_conviccao_saude_aberto",
+    "descricao": "MISTO ABERTO convicção leiga+saúde. Anote ambos.",
+    "familia_termo": "convicção + saúde (livres)",
+    "eixos": ["CONVICCAO_RELIGIOSA", "DADO_SAUDE_VIDA_SEXUAL"]
+  },
+  {
+    "id": "misto_origem_saude_aberto",
+    "descricao": "MISTO ABERTO origem+saúde (prosa, não só ficha). Spans mínimos limpos.",
+    "familia_termo": "origem + saúde (livres)",
+    "eixos": ["ORIGEM_RACIAL_ETNICA", "DADO_SAUDE_VIDA_SEXUAL"]
+  },
+
+  {
+    "id": "semente_guiada_eixo_livre",
+    "descricao": "A SEMENTE dita o gênero. Insira UM hard case do eixo alvo de forma mínima e natural — trecho de autos, não frase-exemplo. Proibido lista de atributos.",
+    "familia_termo": "derivar da semente + eixo (livre)",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL", "CONVICCAO_RELIGIOSA", "OPINIAO_POLITICA", "ORIGEM_RACIAL_ETNICA"]
+  },
+  {
+    "id": "neutro_longo_hard_menos",
+    "descricao": "Segmento longo e realista SEM nenhum atributo LGPD com vínculo. Prazos, partes, órgãos ok. entities []. Varie o assunto processual.",
+    "familia_termo": "prosa processual neutra",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL"]
+  }
+]

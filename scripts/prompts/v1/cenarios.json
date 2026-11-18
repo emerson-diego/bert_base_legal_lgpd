@@ -1,0 +1,80 @@
+[
+  {
+    "id": "saude_estresse",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL"],
+    "familia_termo": "estresse / esgotamento",
+    "descricao": "estresse ou burnout como atributo da pessoa (positivo) vs estresse organizacional/clima de unidade (negativo)"
+  },
+  {
+    "id": "saude_atestado_container",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL"],
+    "familia_termo": "atestado / CID / doença",
+    "descricao": "achado clínico ou CID da pessoa (positivo) vs menção a formulário/atestado como container sem conteúdo clínico (negativo)"
+  },
+  {
+    "id": "saude_exame_achado",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL"],
+    "familia_termo": "exame / diagnóstico",
+    "descricao": "resultado/diagnóstico da pessoa (positivo) vs mera designação de exame/perícia sem achado (negativo)"
+  },
+  {
+    "id": "opiniao_sindicato",
+    "eixos": ["OPINIAO_POLITICA"],
+    "familia_termo": "sindicato / filiação sindical",
+    "descricao": "filiado/dirigente com posição (positivo) vs sindicato só como ente/parte (negativo)"
+  },
+  {
+    "id": "opiniao_assembleia_greve",
+    "eixos": ["OPINIAO_POLITICA"],
+    "familia_termo": "assembleia / greve / pauta",
+    "descricao": "posição política pessoal em greve/assembleia (positivo) vs assembleia/greve sozinhas como ato coletivo (negativo)"
+  },
+  {
+    "id": "religiao_igreja",
+    "eixos": ["CONVICCAO_RELIGIOSA"],
+    "familia_termo": "igreja / culto / dizimista",
+    "descricao": "membro/dizimista/praticante (positivo) vs igreja empregadora ou ente sem vínculo pessoal (negativo)"
+  },
+  {
+    "id": "religiao_maconaria",
+    "eixos": ["CONVICCAO_RELIGIOSA"],
+    "familia_termo": "maçonaria / loja",
+    "descricao": "vínculo pessoal à maçonaria (positivo, CONVICCAO_RELIGIOSA) vs só nome da loja/ordem como ente (negativo)"
+  },
+  {
+    "id": "religiao_lista_lgpd",
+    "eixos": ["CONVICCAO_RELIGIOSA"],
+    "familia_termo": "religião / convicção religiosa",
+    "descricao": "sua religião/convicção com vínculo (positivo) vs lista LGPD/tema/campo vazio (negativo)"
+  },
+  {
+    "id": "origem_ibge",
+    "eixos": ["ORIGEM_RACIAL_ETNICA"],
+    "familia_termo": "raça/cor / autodeclaração IBGE",
+    "descricao": "autodeclaração ou raça-cor da pessoa (positivo) vs menção genérica a formulário IBGE sem valor (negativo)"
+  },
+  {
+    "id": "origem_fenotipo",
+    "eixos": ["ORIGEM_RACIAL_ETNICA"],
+    "familia_termo": "moreno / negro / fenótipo",
+    "descricao": "atributo racial explícito da pessoa (positivo) vs fenótipo coloquial sem gatilho racial (negativo)"
+  },
+  {
+    "id": "origem_quilombola",
+    "eixos": ["ORIGEM_RACIAL_ETNICA"],
+    "familia_termo": "quilombola / movimento",
+    "descricao": "pessoa quilombola / origem (positivo) vs nome de movimento/associação sem atributo racial pessoal (negativo)"
+  },
+  {
+    "id": "misto_opiniao_religiao",
+    "eixos": ["OPINIAO_POLITICA", "CONVICCAO_RELIGIOSA"],
+    "familia_termo": "filiação partidária + religião",
+    "descricao": "coexistência natural de opinião política e convicção religiosa no mesmo segmento"
+  },
+  {
+    "id": "misto_saude_origem",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL", "ORIGEM_RACIAL_ETNICA"],
+    "familia_termo": "saúde + raça/cor",
+    "descricao": "coexistência natural de dado de saúde e origem racial/étnica"
+  }
+]

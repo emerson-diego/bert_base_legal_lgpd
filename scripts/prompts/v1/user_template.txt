@@ -1,0 +1,30 @@
+## Semente (estilo a preservar; reformule de forma sutil)
+{texto_semente}
+
+## Estratégia
+{texto_estrategia}
+
+## Cenário e eixos
+- Cenário: {cenario_id} — {cenario_descricao}
+- Eixos LGPD alvo: {eixos_lgpd}
+- Polaridade (quando aplicável): {polaridade}
+- Família de termo: {familia_termo}
+
+## Modo Meta×Valor
+{texto_modo_meta}
+
+## Regras LGPD
+{regras_lgpd}
+
+## Formato de saída (JSON único)
+{{
+  "text": "texto gerado",
+  "entities": [
+    {{"label": "DADO_SAUDE_VIDA_SEXUAL|CONVICCAO_RELIGIOSA|OPINIAO_POLITICA|ORIGEM_RACIAL_ETNICA", "start": 0, "end": 0}}
+  ],
+  "estrategia_aplicada": "{estrategia}",
+  "eixos_lgpd": ["..."],
+  "notas_ambiguidade": "breve justificativa do hard+/hard-"
+}}
+
+Limite: o texto deve caber em no máximo {max_tokens_doc} tokens do BERTimbau (português). Seja conciso.

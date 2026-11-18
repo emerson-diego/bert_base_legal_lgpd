@@ -1,0 +1,4 @@
+Modo de anotação: {modo_meta_valor}
+- prosa_meta_valor: na prosa com vínculo, se houver rótulo e valor, marque dois spans.
+- ficha_so_valor: estilo ficha/campo; marque somente o valor concreto.
+- livre: aplique Meta×Valor conforme o gênero do texto ficar mais natural.

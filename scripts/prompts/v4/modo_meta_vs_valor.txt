@@ -1,0 +1,4 @@
+Modo de anotação: {modo_meta_valor}
+- prosa_meta_valor: se o texto for prosa e houver rótulo+valor com vínculo, marque os dois spans via "text".
+- ficha_so_valor: só se a semente já for ficha/campo; marque apenas o valor.
+- livre / herdar_genero: siga o gênero da semente; não force ficha se a semente for ofício/despacho/petição.

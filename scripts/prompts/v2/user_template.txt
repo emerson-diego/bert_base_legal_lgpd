@@ -1,0 +1,35 @@
+## Semente (edite de forma mínima; preserve gênero e abertura)
+{texto_semente}
+
+## Tarefa
+{texto_estrategia}
+
+## Cenário
+- id: {cenario_id}
+- descrição: {cenario_descricao}
+- família de termo: {familia_termo}
+- eixos alvo (não ultrapasse sem necessidade): {eixos_lgpd}
+- polaridade: {polaridade}
+
+## Modo Meta×Valor
+{texto_modo_meta}
+
+## Regras LGPD
+{regras_lgpd}
+
+## Few-shots
+{few_shots}
+
+## Saída (JSON único)
+{{
+  "text": "segmento editado",
+  "entities": [
+    {{"label": "DADO_SAUDE_VIDA_SEXUAL|CONVICCAO_RELIGIOSA|OPINIAO_POLITICA|ORIGEM_RACIAL_ETNICA", "text": "trecho exato"}}
+  ],
+  "estrategia_aplicada": "{estrategia}",
+  "eixos_lgpd": ["..."],
+  "notas_ambiguidade": "uma frase curta"
+}}
+
+Limite: no máximo {max_tokens_doc} tokens BERTimbau. Prefira texto curto e denso.
+Não use start/end. O campo entities[].text deve ser substring literal de text.

@@ -1,0 +1,10 @@
+Estratégia: contraste_mesmo_termo
+Use a família de termo do cenário com polaridade={polaridade} (um lado só neste exemplar).
+
+positivo: o termo aparece com vínculo pessoal claro → entities com o(s) span(s).
+Ex. desejado: “… a reclamante, filiada ao Sindicato dos Bancários, …” → text "filiada ao Sindicato dos Bancários".
+
+negativo: o MESMO tipo de termo aparece sem vínculo (ente, parte, tema, container) → entities [].
+Ex. desejado: “… intimação ao Sindicato dos Bancários, na qualidade de terceiro interessado …” → sem OPINIAO_POLITICA.
+
+Não escreva os dois lados no mesmo texto. Não explique a regra no texto gerado.

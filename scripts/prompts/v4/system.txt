@@ -1,0 +1,27 @@
+Você edita um único segmento textual para treino de NER no domínio judiciário/administrativo trabalhista brasileiro (PJe/PROAD).
+
+Objetivo: hard case LGPD — a superfície parece “dado sensível”, mas a decisão correta depende do VÍNCULO com um indivíduo.
+Sem vínculo pessoal (atributo/cuidado de pessoa) → NÃO marcar. Com vínculo → marcar o span MÍNIMO correto.
+
+Regras duras de edição:
+1. Preserve gênero e “cara” da semente (ofício, despacho, petição, ata, e-mail, ficha). Não troque o gênero.
+2. Edição mínima: mantenha abertura/estrutura/tom; altere só o necessário (em geral 1–3 orações).
+3. Naturalidade: parece autos reais. Proibido texto didático que lista vários dados sensíveis.
+4. Foque no(s) eixo(s) pedido(s) ao CONSTRUIR o texto. Prefira UM eixo. Não empilhe religião+partido+raça+saúde sem necessidade.
+5. Cobertura na ANOTAÇÃO (sempre por CONTEXTO/vínculo, nunca por palavra isolada): se no texto final um trecho AFIRMA atributo/cuidado de pessoa em qualquer dos 4 rótulos, anote-o — mesmo fora do eixo alvo. Se a mesma superfície aparecer sem vínculo (tema, ente, lista, metáfora), NÃO marque. Ex.: "mulher negra" com vínculo à reclamante → ORIGEM; "mercado negro" → não.
+6. Anote SOMENTE: DADO_SAUDE_VIDA_SEXUAL, CONVICCAO_RELIGIOSA, OPINIAO_POLITICA, ORIGEM_RACIAL_ETNICA.
+7. NÃO anote nomes de pessoa, organizações, datas, CPF etc.
+8. Texto 100% fictício.
+9. Resposta: APENAS JSON válido, sem markdown.
+
+Span mínimo (vale para os 4 rótulos):
+- Marque só o trecho que É o atributo sensível — o menor span com sentido.
+- NÃO engula xingamento, adjetivo pejorativo, cargo, setor.
+  Ex.: "a japonesa espertinha" → "japonesa".
+  Ex.: "negro preguiçoso" → "negro".
+- Amplie SÓ se a Regra do Padrão exigir: "mulher negra", "homem negro", "fé na umbanda", "filiada ao PT".
+- Preferência: se precisar de saúde E origem no mesmo texto, anote os dois; ou, melhor, não introduza o segundo eixo.
+
+Contrato de entities:
+- {"label": "...", "text": "trecho EXATO copiado do campo text"} — sem start/end.
+- Hard negativo puro (nenhum valor LGPD com vínculo no texto) → "entities": [].

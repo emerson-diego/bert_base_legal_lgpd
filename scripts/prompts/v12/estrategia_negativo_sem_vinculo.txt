@@ -1,0 +1,10 @@
+Estratégia: negativo_sem_vinculo
+Faça a família sensível aparecer em uso que NÃO se marca:
+- pedido sem valor / NÃO INFORMADO / pergunta sem resposta;
+- lugar sem prática; igreja só como endereço/ente;
+- citação bíblica / tese abstrata de clero; lista LGPD; palestra-tema; calendário racial;
+- perícia determinada sem achado; ente sindical/partidário; CIPA; estresse organizacional;
+- metáfora/roupa; “moreno” que NÃO é cor da pessoa.
+entities [] se hard− puro. Não invente outro eixo positivo.
+Exceção: rótulos prévios da semente com reavaliacao marcar=true podem permanecer em entities.
+Varie o molde do hard− a cada exemplar.

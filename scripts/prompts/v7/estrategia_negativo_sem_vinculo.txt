@@ -1,0 +1,7 @@
+Estratégia: negativo_sem_vinculo
+Faça a família sensível aparecer em uso que NÃO se marca: pedido sem valor, container vazio, lugar sem prática
+(“passei em frente ao terreiro”), ente sindical/religioso/partidário, lista LGPD, estresse organizacional,
+metáfora/roupa/nordestino, “moreno” que NÃO é cor da pessoa, tese abstrata de clero, citação religiosa genérica.
+entities [] se for hard negativo puro.
+Não “salve” inventando outro eixo positivo.
+Varie o molde do hard− a cada exemplar — proibido repetir a mesma frase-tipo.

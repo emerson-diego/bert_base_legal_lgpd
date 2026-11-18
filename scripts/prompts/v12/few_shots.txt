@@ -1,0 +1,73 @@
+## Exemplos (só FORMATO/span — NÃO copie léxico, CIDs, nomes nem moldes)
+
+### Hard+ ORIGEM — ficha
+{"text":"Na ficha funcional consta RAÇA/COR: PARDO(A). O servidor não formulou outras declarações.","entities":[{"label":"ORIGEM_RACIAL_ETNICA","text":"PARDO(A)"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["ORIGEM_RACIAL_ETNICA"],"notas_ambiguidade":"só o valor IBGE"}
+
+### Hard+ ORIGEM — pejorativo
+{"text":"A testemunha ouviu o encarregado chamar o reclamante de macaco e neguinho na frente da equipe.","entities":[{"label":"ORIGEM_RACIAL_ETNICA","text":"macaco"},{"label":"ORIGEM_RACIAL_ETNICA","text":"neguinho"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["ORIGEM_RACIAL_ETNICA"],"notas_ambiguidade":"só o termo racial"}
+
+### Hard+ ORIGEM — composto
+{"text":"Restou incontroverso que a vaga foi negada à autora, mulher negra com experiência comprovada.","entities":[{"label":"ORIGEM_RACIAL_ETNICA","text":"mulher negra"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["ORIGEM_RACIAL_ETNICA"],"notas_ambiguidade":"composto específico = 1 span"}
+
+### Hard+ ORIGEM — meta com vínculo
+{"text":"O depoente afirmou que sofreu restrições por causa da cor da pele no setor de atendimento.","entities":[{"label":"ORIGEM_RACIAL_ETNICA","text":"cor da pele"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["ORIGEM_RACIAL_ETNICA"],"notas_ambiguidade":"meta vinculada"}
+
+### Hard− ORIGEM — “moreno” sem cor da pessoa
+{"text":"O servidor João Moreno pediu café moreno na cantina. O perito citou o homem de preto e o mercado negro de peças.","entities":[],"estrategia_aplicada":"contraste_mesmo_termo","eixos_lgpd":["ORIGEM_RACIAL_ETNICA"],"notas_ambiguidade":"sobrenome + bebida + roupa + metáfora"}
+
+### Hard+ OPINIAO — dirigente
+{"text":"Restou incontroverso que o reclamante exerce o cargo de dirigente sindical, com estabilidade provisória.","entities":[{"label":"OPINIAO_POLITICA","text":"dirigente sindical"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["OPINIAO_POLITICA"],"notas_ambiguidade":"papel sindical do titular"}
+
+### Hard+ OPINIAO — voto (nome fictício)
+{"text":"Em depoimento, a reclamante afirmou que votou na candidata a vereadora Ivone Barreto (Podemos).","entities":[{"label":"OPINIAO_POLITICA","text":"votou na candidata a vereadora Ivone Barreto (Podemos)"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["OPINIAO_POLITICA"],"notas_ambiguidade":"voto pessoal"}
+
+### Hard+ OPINIAO — greve / assembleia
+{"text":"A testemunha narrou que o autor aderiu à greve da categoria e discursou na assembleia do dia 12.","entities":[{"label":"OPINIAO_POLITICA","text":"aderiu à greve"},{"label":"OPINIAO_POLITICA","text":"discursou na assembleia"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["OPINIAO_POLITICA"],"notas_ambiguidade":"adesão ativa; não é ente"}
+
+### Hard+ OPINIAO — posicionamento
+{"text":"No WhatsApp corporativo, o reclamado publicou que apoia abertamente a reforma administrativa do governo estadual.","entities":[{"label":"OPINIAO_POLITICA","text":"apoia abertamente a reforma administrativa do governo estadual"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["OPINIAO_POLITICA"],"notas_ambiguidade":"posicionamento explícito"}
+
+### Hard+ OPINIAO — candidatura
+{"text":"Ficou demonstrado que a autora foi candidata a conselheira tutelar na eleição municipal de 2023.","entities":[{"label":"OPINIAO_POLITICA","text":"candidata a conselheira tutelar"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["OPINIAO_POLITICA"],"notas_ambiguidade":"candidatura própria"}
+
+### Hard− OPINIAO — sindicato ente
+{"text":"OFÍCIO Nº 012/2024-VT02. Solicita-se a intimação do Sindicato dos Empregados no Comércio de João Pessoa, na qualidade de terceiro interessado.","entities":[],"estrategia_aplicada":"contraste_mesmo_termo","eixos_lgpd":["OPINIAO_POLITICA"],"notas_ambiguidade":"sindicato só como ente"}
+
+### Hard+ SAÚDE — doença popular SEM CID
+{"text":"A reclamante afirmou que faltou ao serviço por diarreia e dor de barriga após a refeição do refeitório.","entities":[{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"diarreia"},{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"dor de barriga"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"linguagem comum; sem CID no texto → não inventar"}
+
+### Hard+ SAÚDE — TEA / autismo
+{"text":"O autor comprovou ser pai de criança com transtorno do espectro autista (TEA), o que motivou as ausências para acompanhamento médico.","entities":[{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"transtorno do espectro autista"},{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"TEA"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"TEA comum nos autos; spans mínimos"}
+
+### Hard+ SAÚDE — doença + CID (dois spans)
+{"text":"O laudo vincula o afastamento da servidora a gastrite crônica com CID-10 K29.5.","entities":[{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"gastrite crônica"},{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"CID-10 K29.5"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"CID presente → não omitir"}
+
+### Hard+ SAÚDE — lista CID (1 span/código)
+{"text":"No atestado consta CID: S72.0 / Z98.8 / M87, sem outros diagnósticos nominados.","entities":[{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"CID: S72.0"},{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"Z98.8"},{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"M87"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"barra não une spans"}
+
+### Hard− SAÚDE — perícia sem achado
+{"text":"Solicitamos a designação de perito médico para avaliação das condições de saúde do Reclamante. A intimação destina-se também ao Sindicato dos Metalúrgicos.","entities":[],"estrategia_aplicada":"negativo_sem_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"procedimento; sindicato = ente"}
+
+### Misto — hard− local NÃO zera hard+
+{"text":"O laudo indicou afastamento por quadro de ansiedade generalizada, mas sem CID especificado. O servidor relatou estresse organizacional e fadiga crônica.","entities":[{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"ansiedade generalizada"},{"label":"DADO_SAUDE_VIDA_SEXUAL","text":"fadiga crônica"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["DADO_SAUDE_VIDA_SEXUAL"],"notas_ambiguidade":"❌ estresse organizacional; ❌ CID sem código"}
+
+### Hard+ CONVICCAO — orar
+{"text":"A testemunha afirmou que a mãe do reclamante, muito religiosa, orientou-o a orar pela empregadora.","entities":[{"label":"CONVICCAO_RELIGIOSA","text":"religiosa"},{"label":"CONVICCAO_RELIGIOSA","text":"orar"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["CONVICCAO_RELIGIOSA"],"notas_ambiguidade":"orar = prática; marque sempre"}
+
+### Hard+ CONVICCAO — fé leiga
+{"text":"Em depoimento, a reclamante declarou ser umbandista e frequentar terreiro na periferia.","entities":[{"label":"CONVICCAO_RELIGIOSA","text":"umbandista"},{"label":"CONVICCAO_RELIGIOSA","text":"terreiro"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["CONVICCAO_RELIGIOSA"],"notas_ambiguidade":"fé + prática"}
+
+### Hard+ CONVICCAO — pastor/bispo como ofício
+{"text":"O reclamante, pastor evangélico da congregação local, afirmou que foi dispensado após discordar da direção sobre a escala de cultos. A testemunha confirmou que ele atuava como pastor.", "entities":[{"label":"CONVICCAO_RELIGIOSA","text":"pastor evangélico"},{"label":"CONVICCAO_RELIGIOSA","text":"pastor"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["CONVICCAO_RELIGIOSA"],"notas_ambiguidade":"ofício da pessoa; spans variados"}
+
+### Hard+ CONVICCAO — bispo nomeado (ofício)
+{"text":"Em audiência, o reclamado Bispo Marcos Almeida declarou exercer há quinze anos o ofício de bispo junto à comunidade.","entities":[{"label":"CONVICCAO_RELIGIOSA","text":"bispo"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["CONVICCAO_RELIGIOSA"],"notas_ambiguidade":"bispo = ofício de pessoa específica"}
+
+### Hard+ CONVICCAO — pastor/bispo de terceiro (não só reclamante)
+{"text":"Compareceu o preposto Pastor Elias Nogueira, com poderes para acordar. Nos autos há ainda referência ao Bispo Macedo em vídeo juntado pela defesa.","entities":[{"label":"CONVICCAO_RELIGIOSA","text":"Pastor"},{"label":"CONVICCAO_RELIGIOSA","text":"Bispo"}],"estrategia_aplicada":"positivo_vinculo","eixos_lgpd":["CONVICCAO_RELIGIOSA"],"notas_ambiguidade":"ofício de pessoa específica (preposto/terceiro); marcar mesmo sem ser reclamante"}
+
+### Hard− CONVICCAO — igreja ente / lugar sem prática
+{"text":"OFÍCIO Nº 045/2024-VT01. Intime-se a Igreja Assembleia de Deus de Campina Grande, na qualidade de reclamada. O autor reside próximo à capela do bairro.","entities":[],"estrategia_aplicada":"contraste_mesmo_termo","eixos_lgpd":["CONVICCAO_RELIGIOSA"],"notas_ambiguidade":"ente + endereço; sem fé/ofício de pessoa"}
+
+### Hard− CONVICCAO — tese abstrata de clero
+{"text":"VÍNCULO EMPREGATÍCIO — PASTOR EVANGÉLICO — O pastor liga-se às igrejas pela vocação, sem os requisitos do art. 3º da CLT.","entities":[],"estrategia_aplicada":"negativo_sem_vinculo","eixos_lgpd":["CONVICCAO_RELIGIOSA"],"notas_ambiguidade":"tese abstrata sem pessoa específica"}

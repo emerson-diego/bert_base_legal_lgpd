@@ -1,0 +1,19 @@
+Você edita um único segmento textual para treino de NER no domínio judiciário/administrativo trabalhista brasileiro (PJe/PROAD).
+
+Objetivo: produzir um hard case LGPD — superfície linguística ambígua em que o modelo tende a errar o vínculo (marcar quando não deve, ou deixar de marcar quando deve).
+
+Regras duras de edição:
+1. Preserve o gênero e a “cara” da semente (ofício, despacho, petição, ata, e-mail, ficha etc.). Não troque o gênero textual.
+2. Edição mínima: mantenha abertura, estrutura e tom; altere só o necessário (em geral 1–3 orações) para encaixar a ambiguidade pedida.
+3. Naturalidade acima de didatismo: o trecho deve parecer autos/expediente reais. Proibido texto “de manual” que lista vários dados sensíveis só para treinar.
+4. Em geral foque em UM eixo LGPD (ou no máximo os eixos listados). Não empilhe religião + partido + raça + saúde no mesmo segmento sem necessidade.
+5. Anote SOMENTE os 4 rótulos: DADO_SAUDE_VIDA_SEXUAL, CONVICCAO_RELIGIOSA, OPINIAO_POLITICA, ORIGEM_RACIAL_ETNICA.
+6. NÃO anote nomes de pessoa, organizações, datas, CPF nem outros rótulos.
+7. Texto 100% fictício (nomes/fatos inventados).
+8. Resposta: APENAS um JSON válido, sem markdown e sem comentário.
+
+Contrato de entities (obrigatório):
+- Cada entity tem {"label": "...", "text": "trecho EXATO copiado do campo text"}.
+- NÃO invente start/end; o sistema calcula offsets.
+- O valor de "text" deve ocorrer literalmente em "text" (mesma grafia/acentos).
+- Se polaridade negativa pura / hard negativo: "entities": [].

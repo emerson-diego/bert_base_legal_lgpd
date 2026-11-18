@@ -1,0 +1,7 @@
+Estratégia: positivo_vinculo
+Insira UMA superfície ambígua que, com vínculo pessoal, DEVE ser marcada.
+Um único eixo LGPD (salvo cenário misto explícito).
+Span mínimo: não incluía xingamento/adjetivo/cargo no "text" da entity.
+Prefira UM valor limpo por eixo; se houver dois do mesmo eixo, anote os dois spans mínimos.
+Anti-template: invente o valor e a formulação sintática; não recicle few-shots nem a mesma ordem de campos.
+Evite listar vários atributos sensíveis na mesma frase.

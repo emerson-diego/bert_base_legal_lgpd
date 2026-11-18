@@ -1,0 +1,13 @@
+Critério central — vínculo: marque só se o trecho afirma atributo ou cuidado de uma pessoa (nome, pronome, função). Sem vínculo → não marcar.
+
+Meta × Valor (quando o gênero permitir):
+- Prosa com vínculo e rótulo+valor: dois spans (ex.: sua [religião] é o [Candomblé]).
+- Ficha "Campo: Valor": só o valor (ex.: Religião: [Católica]).
+- Tema, palestra, lista LGPD, política/procedimento, campo vazio → não marcar.
+- Nome social: marque só a meta [nome social] como DADO_SAUDE_VIDA_SEXUAL; não anote o prenome.
+
+Quase-casos (o núcleo do hard):
+- NÃO marcar: estresse organizacional; assembleia/greve sozinhas; sindicato/igreja/partido só como ente/parte; “dados sensíveis da LGPD”; “moreno” sem gatilho racial/IBGE.
+- MARCAR: doença/CID/burnout da pessoa; filiado a partido/sindicato; membro/dizimista/maçom com vínculo; autodeclaração raça/cor ou quilombola como atributo da pessoa.
+
+Span: marque o trecho mínimo com sentido (não a oração inteira).

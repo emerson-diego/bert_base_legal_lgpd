@@ -1,0 +1,6 @@
+Estratégia: contraste_mesmo_termo
+Neste exemplar use APENAS a polaridade indicada ({polaridade}) sobre a família de termo do cenário.
+Não force os dois lados (marcar e não marcar) no mesmo texto — isso fica artificial.
+Se polaridade=positivo: o termo-alvo aparece com vínculo pessoal → anote o(s) span(s) LGPD.
+Se polaridade=negativo: o termo-alvo aparece sem vínculo / container / tema / ato administrativo → NÃO anote esse trecho (entities pode ser [] ou trazer só outros eixos LGPD válidos se o cenário misturar).
+Mantenha o texto natural, como trecho real de autos ou expediente.

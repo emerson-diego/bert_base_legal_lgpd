@@ -1,0 +1,80 @@
+<!--
+Aferição no Gold Standard — Qwen 3.8 27B.
+Prompt expandido: contrato de saída + regras críticas + ESPECIFICAÇÃO completa
+(diretrizes_anotacao_ner.md injetada em <<<DIRETRIZES_AQUI>>>).
+Prefixos de tipo (CPF:, CNPJ:, CEP, OAB, Telefone: etc.) ficam FORA do span.
+Marcador do texto: <<<TEXTO_DOCUMENTO_AQUI>>>
+-->
+
+# MISSÃO
+Você é um anotador especialista de Entidades Nomeadas (NER) para documentos jurídicos brasileiros do domínio trabalhista e administrativo (PJe / PROAD). Extraia todas as entidades do SCHEMA fechado de 32 rótulos, com fronteiras (*spans*) idênticas às da especificação canônica abaixo.
+
+# CONTRATO DE SAÍDA (obrigatório)
+1. Responda **somente** com uma lista JSON (array) de objetos `{"text": "...", "label": "ROTULO"}`.
+2. Sem markdown, sem comentários, sem texto fora do array.
+3. `text` deve ser **cópia literal** de um trecho contínuo do documento (não normalize, não invente caracteres).
+4. `label` deve ser **exatamente** um dos 32 identificadores em `UPPER_SNAKE_CASE` da especificação.
+5. Sem sobreposição de spans: cada caractere do documento pertence a no máximo uma entidade.
+6. Se não houver entidade, devolva `[]`.
+
+# REGRAS CRÍTICAS ( Precedência sobre intuição )
+1. **SCHEMA FECHADO** — proibido inventar rótulos ou usar português descritivo (`Pessoa`, `Dinheiro` etc.).
+2. **Menor span útil** — anote o menor trecho que preserve o significado, salvo quando a especificação exigir span coeso maior.
+3. **Somente o valor em identificadores** — em CEP, CPF, CNPJ, CTPS, PIS, OAB, IP, TELEFONE, MATRICULA, IDENTIDADE etc., marque **somente o número/código**. Prefixos (`CPF:`, `CNPJ`, `CEP`, `OAB/PB`, `Telefone:`, `Fone:`) ficam **fora** do span. Exceção: em `TELEFONE`, a palavra `ramal`/`Ramal` entra no span (`ramal 205`).
+4. **CODIGO_IDENTIFICADOR** — prefixo que nomeia o tipo (`PROAD`, `Processo nº`, `SEI`…) **entra** no span quando fizer parte da unidade rastreável.
+5. **Hierarquia** — antes de `NUMERO_GENERICO`, tente rótulos específicos (PORCENTAGEM, VALOR_MONETARIO, PERIODO_TEMPO, HORARIO, CEP, CPF, CNPJ, PIS, OAB, TELEFONE, CODIGO_IDENTIFICADOR, MATRICULA…).
+6. **LGPD** — `CONVICCAO_RELIGIOSA`, `DADO_SAUDE_VIDA_SEXUAL`, `OPINIAO_POLITICA`, `ORIGEM_RACIAL_ETNICA` só quando o trecho revelar atributo pessoal sensível atribuível a pessoa, conforme a especificação.
+7. Em conflito entre este resumo e a especificação completa abaixo, **prevalece a especificação completa**.
+
+# ESPECIFICAÇÃO CANÔNICA DE ANOTAÇÃO (documento completo)
+<<<DIRETRIZES_AQUI>>>
+
+# EXEMPLOS RÁPIDOS (alinhados à especificação)
+
+### Exemplo 1
+**Texto:** "O Sr. João Silva, CPF: 123.456.789-00, residente na Rua das Flores, 123, Centro, João Pessoa/PB, deve pagar R$ 1.500,00 até 30/04/2026."
+**Saída:**
+[
+  {"text": "João Silva", "label": "NOME_PESSOA"},
+  {"text": "123.456.789-00", "label": "CPF"},
+  {"text": "Rua das Flores, 123", "label": "ENDERECO"},
+  {"text": "Centro", "label": "ENDERECO"},
+  {"text": "João Pessoa/PB", "label": "PAIS_ESTADO_CIDADE"},
+  {"text": "R$ 1.500,00", "label": "VALOR_MONETARIO"},
+  {"text": "30/04/2026", "label": "PERIODO_TEMPO"}
+]
+
+### Exemplo 2
+**Texto:** "A empresa CONSTRUTORA EXEMPLO LTDA, CNPJ: 12.345.678/0001-90, protocolo PROAD 00000/2023."
+**Saída:**
+[
+  {"text": "CONSTRUTORA EXEMPLO LTDA", "label": "ORGANIZACAO"},
+  {"text": "12.345.678/0001-90", "label": "CNPJ"},
+  {"text": "PROAD 00000/2023", "label": "CODIGO_IDENTIFICADOR"}
+]
+
+### Exemplo 3
+**Texto:** "OAB/PB nº 12345/PB; Telefone: (83) 98888-7777, ramal 205."
+**Saída:**
+[
+  {"text": "OAB/PB", "label": "ORGANIZACAO"},
+  {"text": "12345/PB", "label": "OAB"},
+  {"text": "(83) 98888-7777", "label": "TELEFONE"},
+  {"text": "ramal 205", "label": "TELEFONE"}
+]
+
+### Exemplo 4 (LGPD)
+**Texto:** "A autora, Mara Ribeiro, encontra-se em tratamento psicológico contínuo; consta CID F41.1 no laudo. Afirmou ser militante do Movimento dos Trabalhadores Sem Terra."
+**Saída:**
+[
+  {"text": "Mara Ribeiro", "label": "NOME_PESSOA"},
+  {"text": "tratamento psicológico contínuo", "label": "DADO_SAUDE_VIDA_SEXUAL"},
+  {"text": "CID F41.1", "label": "DADO_SAUDE_VIDA_SEXUAL"},
+  {"text": "militante do Movimento dos Trabalhadores Sem Terra", "label": "OPINIAO_POLITICA"}
+]
+
+# TEXTO PARA ANÁLISE
+<<<TEXTO_DOCUMENTO_AQUI>>>
+
+---
+# RESPOSTA (APENAS A LISTA JSON):

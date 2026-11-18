@@ -1,0 +1,41 @@
+## Semente (edite de forma mínima; preserve gênero e abertura)
+{texto_semente}
+
+## Tarefa
+{texto_estrategia}
+
+## Cenário
+- id: {cenario_id}
+- descrição: {cenario_descricao}
+- família de termo: {familia_termo}
+- eixos alvo (não ultrapasse sem necessidade): {eixos_lgpd}
+- polaridade: {polaridade}
+
+## Modo Meta×Valor
+{texto_modo_meta}
+
+## Regras LGPD (vínculo + span mínimo)
+{regras_lgpd}
+
+## Few-shots
+{few_shots}
+
+## Checklist antes de responder
+- O dado marcado tem vínculo com pessoa?
+- O "text" de cada entity é o span MÍNIMO (sem "espertinha"/"preguiçoso"/cargo)?
+- Há valor do eixo alvo no texto sem entity correspondente? Se sim, complete ou remova o valor do texto.
+- Entrou eixo extra não pedido? Remova.
+
+## Saída (JSON único)
+{{
+  "text": "segmento editado",
+  "entities": [
+    {{"label": "DADO_SAUDE_VIDA_SEXUAL|CONVICCAO_RELIGIOSA|OPINIAO_POLITICA|ORIGEM_RACIAL_ETNICA", "text": "trecho minimo exato"}}
+  ],
+  "estrategia_aplicada": "{estrategia}",
+  "eixos_lgpd": ["..."],
+  "notas_ambiguidade": "uma frase curta"
+}}
+
+Limite: no máximo {max_tokens_doc} tokens BERTimbau.
+Não use start/end. entities[].text = substring literal de text.

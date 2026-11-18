@@ -1,0 +1,22 @@
+Resumo operacional LGPD (4 rótulos):
+
+Vínculo: só marque se o trecho afirma atributo/cuidado de uma pessoa (nome, pronome, função). Sem vínculo → não marcar.
+
+Meta × Valor:
+- Prosa com vínculo: marque rótulo E valor em spans distintos quando ambos aparecem (ex.: sua [religião] é o [Candomblé]).
+- Ficha Campo: Valor → marque SÓ o valor (ex.: Religião: [Católica]).
+- Tema, palestra, lista LGPD, política/procedimento institucional, campo vazio → NÃO marcar.
+- Nome social: marque [nome social] como DADO_SAUDE_VIDA_SEXUAL; o nome próprio NÃO é rótulo LGPD (não anote NOME_PESSOA aqui).
+
+Hard negativos típicos (NÃO marcar):
+- estresse organizacional / clima de estresse na unidade
+- assembleia / greve / pauta sindical sozinhas, sem filiação/posição pessoal
+- sindicato/igreja/partido só como ente ou parte processual (empregador, réu)
+- “dados sensíveis LGPD”, “controles de filiação”, política de saúde da empresa
+- fenótipo coloquial sem gatilho (ex.: “moreno” sem autodeclaração/IBGE/contexto racial explícito)
+
+Hard positivos típicos (MARCAR):
+- doença, CID, tratamento, atestado com achado clínico da pessoa
+- filiado a partido/sindicato com vínculo pessoal; dirigente com posição política
+- membro/dizimista/praticante; maçonaria com vínculo pessoal → CONVICCAO_RELIGIOSA
+- autodeclaração IBGE / raça-cor / quilombola como atributo da pessoa

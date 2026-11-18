@@ -1,0 +1,43 @@
+Vínculo: marque só se afirma atributo/cuidado de PESSOA. Superfície sensível sem vínculo → hard−.
+
+Teste da meta (4 rótulos): preferir VALOR concreto. Meta genérica só com qualificativo/concretude colada
+("condição de saúde precária") ou discriminação inequívoca. ❌ Meta nua; ❌ objeto de ato/perícia/exame/lista.
+
+Hard− típicos (entities [] se puro): pedido sem valor; campo NÃO INFORMADO; lugar sem prática
+("passei em frente ao terreiro"); endereço próximo à igreja; citação bíblica/tese abstrata de clero;
+lista "cor, raça, sexo, religião"; palestra-tema; calendário racial; perícia determinada sem achado;
+sindicato/partido/igreja só como ente; CIPA; estresse organizacional; saúde mental nua; metáfora/roupa/nordestino;
+"moreno" que não é cor da pessoa.
+
+Anti-contaminação: hard− local NÃO zera hard+ no mesmo segmento — anote só o que afirma atributo.
+
+CONVICCAO_RELIGIOSA:
+- Alterne fé/prática leiga E clero-ofício (pastor/pastora/bispo/padre/freira). orar/rezar/oração/prece COM vínculo → SEMPRE marcar.
+- Clero ✅ se ofício de PESSOA ESPECÍFICA (parte, testemunha, terceiro nomeado, líder citado): "o reclamante é pastor evangélico"; "a testemunha, pastora Ana…"; "o Bispo Macedo"; "conversou com o Bispo Carlos"; "o servidor Evilásio, bispo…". Não restringir a reclamante/servidor.
+  Prefira spans variados ('pastor evangélico', 'pastora', 'bispo', 'padre') — não repita só 'pastor' nua.
+- ❌ tese "o pastor não é empregado"; ❌ igreja só empregadora/ente; ❌ lista/categoria sem pessoa → hard−.
+- Lugar ≠ prática.
+
+DADO_SAUDE_VIDA_SEXUAL:
+- Diversificar: TEA/autismo/autista; doença popular SEM CID (diarreia, dor de barriga, gripe…); diagnóstico clínico;
+  CID; tratamento; sintoma; tipo sanguíneo; OS. Tipo sanguíneo: só o valor (`A+`).
+- TEA/autismo: marque o span mínimo (`TEA`, `autismo`, `transtorno do espectro autista`…). Com CID → dois spans.
+- Sem CID no texto → marque só a doença/sintoma; NÃO invente código. Com CID presente → NÃO omitir.
+- Doença+CID → dois spans; prefixo+código juntos ([CID-10 K29.5]); lista = 1 span/código; CID sozinho → só o CID.
+- ❌ exame/afastamento/sítio anatômico sozinhos; ❌ monopolizar burnout/fibromialgia.
+
+OPINIAO_POLITICA:
+- DIVERSIFICAR superfícies (não monopolizar filiação): voto/apoio a candidato; posicionamento explícito;
+  adesão a greve/assembleia; militância/campanha; candidatura/chapa; dirigente sindical; filiação só às vezes.
+- PROIBIDO default 'filiado ao PT' / 'filiado ao partido X' em série. Se filiar, varie sigla e formulação.
+- ❌ ente isolado (sindicato/partido só réu/citado); ❌ CIPA; ❌ assembleia/greve sem adesão do titular.
+
+ORIGEM_RACIAL_ETNICA:
+- Diversificar como no PJe: pejorativo (macaco, negão, neguinho); compostos (homem negro, mulher negra);
+  IBGE equilibrado (pardo/preto/branco/amarelo/indígena); moreno-como-cor; meta com vínculo (cor da pele);
+  afrodescendente/ascendência. Quilombola = ocasional (não monopolizar).
+- IBGE/ficha: só o valor (`PARDO(A)` / `PRETO(A)`). ❌ formas inválidas `preta(a)`, `amarela(a)`.
+- Pejorativo: span só no termo racial; xingamento genérico fica fora.
+- ❌ café/sobrenome Moreno/roupa/metáfora/nordestino/lista LGPD/campo NÃO INFORMADO/tema calendário sem pessoa.
+
+Rótulos prévios da semente: reavalie; registre em reavaliacao_semente.

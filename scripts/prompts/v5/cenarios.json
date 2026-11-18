@@ -1,0 +1,146 @@
+[
+  {
+    "id": "saude_estresse",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL"],
+    "familia_termo": "estresse / esgotamento / burnout",
+    "descricao": "estresse/burnout/depressão/ansiedade como quadro da pessoa (positivo; variar o diagnóstico) vs estresse organizacional/clima de unidade ou 'saúde mental' nua (negativo)"
+  },
+  {
+    "id": "saude_doenca_cid",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL"],
+    "familia_termo": "doença / CID / sintoma concreto",
+    "descricao": "diagnóstico e/ou CID da pessoa — lombalgia, diabetes, hérnia; se doença+CID no texto, OBRIGATÓRIO dois spans (nunca omitir CID) (positivo; diversificar) vs doença ocupacional genérica sem quadro / sítio anatômico sozinho (negativo). VARIAR layouts: (a) doença+(CID) colados; (b) só CID sem nome da doença; (c) doença numa frase e CID noutra"
+  },
+  {
+    "id": "saude_cid_isolado",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL"],
+    "familia_termo": "CID isolado / código sem nome da doença",
+    "descricao": "CID COM CÓDIGO da pessoa SEM nomear a doença no mesmo trecho — atestado com CID F41.9, campo CID-10: M54.5, lista de códigos (positivo; um span por código) vs 'CID-10' / 'classificação CID' sem código (negativo). Não inventar o nome da doença se o texto só traz o código"
+  },
+  {
+    "id": "saude_atestado_container",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL"],
+    "familia_termo": "atestado / CID / doença",
+    "descricao": "achado clínico ou CID da pessoa (positivo) vs menção a formulário/atestado como container sem conteúdo clínico (negativo)"
+  },
+  {
+    "id": "saude_exame_achado",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL"],
+    "familia_termo": "exame / diagnóstico",
+    "descricao": "resultado/achado do exame da pessoa (positivo) vs só nome do exame/perícia pedida sem achado — ex. ressonância do joelho sozinha (negativo)"
+  },
+  {
+    "id": "saude_orientacao_genero",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL"],
+    "familia_termo": "orientação sexual / identidade / nome social",
+    "descricao": "orientação, identidade de gênero ou meta nome social da pessoa (positivo) vs palestra/tema/campo vazio sem titular (negativo)"
+  },
+  {
+    "id": "saude_tratamento",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL"],
+    "familia_termo": "tratamento / fisioterapia / cirurgia",
+    "descricao": "cuidado/tratamento da pessoa — fisioterapia, hemodiálise, tratamento psiquiátrico (positivo) vs política/programa de assistência médica da empresa (negativo)"
+  },
+  {
+    "id": "opiniao_sindicato",
+    "eixos": ["OPINIAO_POLITICA"],
+    "familia_termo": "sindicato / filiação sindical / dirigente",
+    "descricao": "filiado/dirigente/representante sindical DA pessoa (positivo; preferir papel sindical) vs sindicato só como ente/parte (negativo). Não marcar nome isolado do sindicato como OPINIAO"
+  },
+  {
+    "id": "opiniao_dirigente",
+    "eixos": ["OPINIAO_POLITICA"],
+    "familia_termo": "dirigente sindical / representante sindical / delegado",
+    "descricao": "cargo sindical do titular — dirigente, representante, delegado (positivo) vs tese abstrata sobre estabilidade de dirigente sem titular / CIPA (negativo)"
+  },
+  {
+    "id": "opiniao_partido",
+    "eixos": ["OPINIAO_POLITICA"],
+    "familia_termo": "partido / petista / filiação partidária",
+    "descricao": "filiação ou rótulo partidário da pessoa — VARIAR partidos (PT, PSOL, MDB, NOVO, PDT…) e pejorativos (positivo) vs lista LGPD / 'filiado ao PT' como único template repetido (evitar monocultura). Não use filiação em todo texto: alterne com voto/apoio a candidato"
+  },
+  {
+    "id": "opiniao_voto_candidato",
+    "eixos": ["OPINIAO_POLITICA"],
+    "familia_termo": "voto / candidato / eleição / urna",
+    "descricao": "posição eleitoral DA pessoa — votou em X, votaria em Y, deveria votar em Z, preferência por chapa/candidato nomeado (positivo; VARIAR nomes/cargos/partidos) vs notícia de eleição/calendário eleitoral sem posição do titular (negativo)"
+  },
+  {
+    "id": "opiniao_apoio_campanha",
+    "eixos": ["OPINIAO_POLITICA"],
+    "familia_termo": "apoio / campanha / cabo eleitoral / panfleto",
+    "descricao": "apoio pessoal a candidato/chapa/campanha — apoiou o candidato, fez campanha para, cabo eleitoral de (positivo) vs material de campanha genérico / convocação institucional sem adesão do titular (negativo)"
+  },
+  {
+    "id": "opiniao_assembleia_greve",
+    "eixos": ["OPINIAO_POLITICA"],
+    "familia_termo": "assembleia / greve / pauta",
+    "descricao": "adesão a greve COM pauta ou papel sindical do titular (positivo) vs assembleia/greve sozinhas sem pauta/filiação (negativo)"
+  },
+  {
+    "id": "religiao_igreja",
+    "eixos": ["CONVICCAO_RELIGIOSA"],
+    "familia_termo": "igreja / culto / dizimista / membro",
+    "descricao": "filiação leiga ou prática (membro/dizimista/frequentador) com vínculo (positivo) vs igreja empregadora/ente sem atributo pessoal (negativo). Evitar default pastor/bispo; clero só se for ofício do titular"
+  },
+  {
+    "id": "religiao_fe_pratica",
+    "eixos": ["CONVICCAO_RELIGIOSA"],
+    "familia_termo": "fé nomeada / prática / umbanda / católico / ateu",
+    "descricao": "fé ou prática nomeada da pessoa — católico, umbandista, fé na umbanda, ateu, guardar o Shabat (positivo) vs palestra/tema/lista LGPD sem titular (negativo). Preferir leigo; não inventar cargos eclesiásticos"
+  },
+  {
+    "id": "religiao_clero",
+    "eixos": ["CONVICCAO_RELIGIOSA"],
+    "familia_termo": "pastor / padre / bispo / freira",
+    "descricao": "ofício eclesiástico DO titular (pastor evangélico, freira da Congregação…) (positivo) vs tese abstrata 'o pastor não é empregado' / lista pastor-padre-freira sem pessoa (negativo)"
+  },
+  {
+    "id": "religiao_maconaria",
+    "eixos": ["CONVICCAO_RELIGIOSA"],
+    "familia_termo": "maçonaria / loja",
+    "descricao": "vínculo pessoal à maçonaria (positivo, CONVICCAO_RELIGIOSA) vs só nome da loja/ordem como ente (negativo)"
+  },
+  {
+    "id": "religiao_lista_lgpd",
+    "eixos": ["CONVICCAO_RELIGIOSA"],
+    "familia_termo": "religião / convicção religiosa",
+    "descricao": "sua religião/convicção com vínculo (positivo) vs lista LGPD/tema/campo vazio (negativo)"
+  },
+  {
+    "id": "origem_ibge",
+    "eixos": ["ORIGEM_RACIAL_ETNICA"],
+    "familia_termo": "raça/cor / autodeclaração IBGE",
+    "descricao": "valor IBGE/ficha da pessoa — preto, pardo, branco, amarelo, indígena, NEGRO(A), PARDO(A) (positivo; diversificar categorias) vs RAÇA/COR vazio / só rótulo do formulário (negativo)"
+  },
+  {
+    "id": "origem_cor_pejorativo",
+    "eixos": ["ORIGEM_RACIAL_ETNICA"],
+    "familia_termo": "negro / negra / crioulo / ofensa racial",
+    "descricao": "cor/raça ou pejorativo racial DA pessoa — negra, pardo, crioulo, negro safado (positivo; span mínimo sem gênero) vs metáfora (mercado negro) / vestimenta (homem de preto) / agregado sem titular (negativo)"
+  },
+  {
+    "id": "origem_fenotipo",
+    "eixos": ["ORIGEM_RACIAL_ETNICA"],
+    "familia_termo": "moreno / cabelo crespo / fenótipo",
+    "descricao": "moreno/morena/fenótipo denotando COR/RAÇA da pessoa — cadastro, qualificativo, apelido, autodeclaração ou discriminação (positivo; LGPD art. 5º II) vs acepção NÃO racial (café/sobrenome/cabelo só estética) ou metáfora/roupa/nordestino/agregado (negativo)"
+  },
+  {
+    "id": "origem_quilombola",
+    "eixos": ["ORIGEM_RACIAL_ETNICA"],
+    "familia_termo": "quilombola / povo / ascendência",
+    "descricao": "pessoa quilombola / indígena / ascendência nomeada (positivo; não monopolizar quilombola) vs Movimento Negro / associação só como ente sem atributo racial (negativo)"
+  },
+  {
+    "id": "misto_opiniao_religiao",
+    "eixos": ["OPINIAO_POLITICA", "CONVICCAO_RELIGIOSA"],
+    "familia_termo": "filiação partidária + religião",
+    "descricao": "coexistência natural de opinião política e convicção religiosa no mesmo segmento"
+  },
+  {
+    "id": "misto_saude_origem",
+    "eixos": ["DADO_SAUDE_VIDA_SEXUAL", "ORIGEM_RACIAL_ETNICA"],
+    "familia_termo": "saúde + raça/cor",
+    "descricao": "coexistência natural de dado de saúde e origem racial/étnica"
+  }
+]
