@@ -527,7 +527,7 @@ Número de telefone, fax, celular ou **ramal** (interno), com ou sem DDD.
 
 Marcar **somente o número** (incluindo DDI `+55` e código de operadora `0xx83`). Prefixos de tipo ou canal (`Telefone:`, `Telefones:`, `Fone:`, `Fones:`, `Fax:`, `Tel.`, `Mobile:`, `Pbx:`, `Celular`, `WhatsApp:`, frases descritivas e dono/setor) ficam **fora** do span como contexto.
 
-**Única exceção:** para **ramal** (`ramal 205`, `Ramal 0001 0002`), a palavra `ramal` **entra no span**, pois 3–4 dígitos isolados são ambíguos com `NUMERO_GENERICO`.
+**Única exceção:** para **ramal** (`ramal 205`, `Ramal 3043 7414`), a palavra `ramal` **entra no span**, pois 3–4 dígitos isolados são ambíguos com `NUMERO_GENERICO`.
 
 **Não entra no span**
 
@@ -545,11 +545,11 @@ Marcar **somente o número** (incluindo DDI `+55` e código de operadora `0xx83`
 | `Telefone: (81) 0000-0000` | `[(81) 0000-0000]` |
 | `Fone: (83) 0000-0001 / 0002` | `[(83) 0000-0001 / 0002]` |
 | `ramal 205` | `[ramal 205]` |
-| `Ramal 0001 0002` | `[Ramal 0001 0002]` |
+| `Ramal 3043 7414` | `[Ramal 3043 7414]` |
 
-Extensão de 3 a 5 dígitos após `/` na mesma linha permanece no **mesmo** span. `0002` sozinho não é TELEFONE.
+Extensão de 3 a 5 dígitos após `/` na mesma linha permanece no **mesmo** span. `0002` sozinho sem prefixo/contexto de ramal/telefone não é TELEFONE.
 
-`Ramal` + dois grupos só com espaço → **um span**. Dois ramais só com separador explícito (`ramal 0001 / 0002`, `ramais 0001 e 0002`).
+`Ramal` + dois grupos só com espaço → **um span**. Dois ramais só com separador explícito (`ramal 3043 / 7414`, `ramais 3043 e 7414`).
 
 **Dois ou mais spans**
 

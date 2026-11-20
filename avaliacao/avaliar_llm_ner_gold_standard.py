@@ -58,6 +58,144 @@ def normalizar_texto(texto: str) -> str:
     return texto
 
 
+def capturar_vram_nvidia_smi() -> dict[str, Any]:
+    """Lê nvidia-smi e isola a VRAM do processo Ollama (llama-server), se houver."""
+    from datetime import datetime, timezone
+
+    agora = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+    info: dict[str, Any] = {
+        "disponivel": False,
+        "capturado_em": agora,
+        "fonte": "nvidia-smi",
+    }
+    try:
+        import subprocess
+
+        gpus_raw = subprocess.check_output(
+            [
+                "nvidia-smi",
+                "--query-gpu=index,name,memory.used,memory.total,utilization.gpu",
+                "--format=csv,noheader,nounits",
+            ],
+            text=True,
+            timeout=15,
+        )
+        apps_raw = subprocess.check_output(
+            [
+                "nvidia-smi",
+                "--query-compute-apps=gpu_uuid,pid,process_name,used_gpu_memory",
+                "--format=csv,noheader,nounits",
+            ],
+            text=True,
+            timeout=15,
+        )
+    except (FileNotFoundError, subprocess.SubprocessError, OSError) as exc:
+        info["motivo"] = f"falha_nvidia_smi: {exc}"
+        return info
+
+    gpus: list[dict[str, Any]] = []
+    for linha in gpus_raw.splitlines():
+        partes = [p.strip() for p in linha.split(",")]
+        if len(partes) < 5:
+            continue
+        try:
+            gpus.append(
+                {
+                    "index": int(partes[0]),
+                    "name": partes[1],
+                    "memory_used_mib": int(float(partes[2])),
+                    "memory_total_mib": int(float(partes[3])),
+                    "utilization_gpu_pct": int(float(partes[4])),
+                }
+            )
+        except ValueError:
+            continue
+
+    # Mapa uuid -> index (query-compute-apps usa uuid; fallback por ordem se falhar)
+    uuid_para_indice: dict[str, int] = {}
+    try:
+        import subprocess as _sp
+
+        mapa = _sp.check_output(
+            ["nvidia-smi", "--query-gpu=index,uuid", "--format=csv,noheader"],
+            text=True,
+            timeout=15,
+        )
+        for linha in mapa.splitlines():
+            partes = [p.strip() for p in linha.split(",")]
+            if len(partes) >= 2:
+                uuid_para_indice[partes[1]] = int(partes[0])
+    except (FileNotFoundError, subprocess.SubprocessError, OSError, ValueError):
+        pass
+
+    processos_ollama: list[dict[str, Any]] = []
+    total_ollama = 0
+    for linha in apps_raw.splitlines():
+        partes = [p.strip() for p in linha.split(",")]
+        if len(partes) < 4:
+            continue
+        nome = partes[2]
+        if "ollama" not in nome.lower() and "llama-server" not in nome.lower():
+            continue
+        try:
+            mem = int(float(partes[3]))
+            pid = int(partes[1])
+        except ValueError:
+            continue
+        gpu_idx = uuid_para_indice.get(partes[0])
+        processos_ollama.append(
+            {
+                "gpu_index": gpu_idx,
+                "gpu_uuid": partes[0],
+                "pid": pid,
+                "process_name": nome,
+                "used_gpu_memory_mib": mem,
+            }
+        )
+        total_ollama += mem
+
+    # Placa principal = GPU com maior alocação do Ollama nesta corrida.
+    por_gpu: dict[int, int] = {}
+    for proc in processos_ollama:
+        idx = proc.get("gpu_index")
+        if idx is None:
+            continue
+        por_gpu[int(idx)] = por_gpu.get(int(idx), 0) + int(proc["used_gpu_memory_mib"])
+    gpu_principal_idx = None
+    gpu_principal_mib = 0
+    if por_gpu:
+        gpu_principal_idx = max(por_gpu.items(), key=lambda kv: kv[1])[0]
+        gpu_principal_mib = por_gpu[gpu_principal_idx]
+    nome_gpu = next(
+        (g["name"] for g in gpus if g.get("index") == gpu_principal_idx),
+        None,
+    )
+
+    info.update(
+        {
+            "disponivel": True,
+            "gpus": gpus,
+            "processos_ollama_llama_server": processos_ollama,
+            "gpu_principal": {
+                "index": gpu_principal_idx,
+                "name": nome_gpu,
+                "used_gpu_memory_mib": gpu_principal_mib,
+                "used_gpu_memory_gib": round(gpu_principal_mib / 1024.0, 2),
+            },
+            "vram_por_gpu_mib": {str(k): v for k, v in sorted(por_gpu.items())},
+            "vram_ollama_total_mib": total_ollama,
+            "vram_ollama_total_gib": round(total_ollama / 1024.0, 2),
+            "vram_gpu_principal_somente_mib": gpu_principal_mib,
+            "vram_gpu_principal_somente_gib": round(gpu_principal_mib / 1024.0, 2),
+            "observacao": (
+                "Apenas processos ollama/llama-server desta máquina. "
+                "gpu_principal = placa com maior alocação do Ollama (nesta corrida, tipicamente GPU 0)."
+            ),
+        }
+    )
+    return info
+
+
 def calcular_f1_micro_de_totais_entidade(tp: float, fp: float, fn: float) -> float:
     if tp + fp <= 0:
         precisao = 0.0
@@ -784,10 +922,10 @@ def main() -> int:
     parser.add_argument(
         "--arquivo",
         type=Path,
-        default=Path("dataset/gold_standard/amostras_1000.jsonl"),
+        default=Path("qualificacao/experimentos/gold_standard/amostras_1000.jsonl"),
         help=(
             "JSONL com text e entities (gold). "
-            "Padrão: dataset/gold_standard/amostras_1000.jsonl (relativo à raiz do repo)."
+            "Padrão: qualificacao/experimentos/gold_standard/amostras_1000.jsonl (relativo à raiz do repo)."
         ),
     )
     parser.add_argument(
@@ -1226,6 +1364,19 @@ def main() -> int:
             if rot in saida["por_rotulo"]:
                 saida["por_rotulo"][rot]["f1_ic95"] = ic
 
+    vram_info = capturar_vram_nvidia_smi()
+    saida["vram"] = {
+        "disponivel": vram_info.get("disponivel"),
+        "gpu_principal": vram_info.get("gpu_principal"),
+        "vram_gpu_principal_somente_mib": vram_info.get("vram_gpu_principal_somente_mib"),
+        "vram_gpu_principal_somente_gib": vram_info.get("vram_gpu_principal_somente_gib"),
+        "vram_ollama_total_mib": vram_info.get("vram_ollama_total_mib"),
+        "vram_ollama_total_gib": vram_info.get("vram_ollama_total_gib"),
+        "vram_por_gpu_mib": vram_info.get("vram_por_gpu_mib"),
+        "capturado_em": vram_info.get("capturado_em"),
+        "motivo": vram_info.get("motivo"),
+    }
+
     texto_json = json.dumps(saida, ensure_ascii=False, indent=2)
     print(texto_json)
     if args.saida_relatorio is not None:
@@ -1233,6 +1384,16 @@ def main() -> int:
         caminho_rel.parent.mkdir(parents=True, exist_ok=True)
         caminho_rel.write_text(texto_json + "\n", encoding="utf-8")
         log_stderr(f"Relatório gravado em: {caminho_rel}")
+        # Snapshot completo de VRAM ao lado do relatório (para a dissertação).
+        caminho_vram = caminho_rel.parent / "vram_uso.json"
+        snapshot = dict(vram_info)
+        snapshot["modelo"] = modelo_efetivo
+        snapshot["backend"] = args.backend
+        caminho_vram.write_text(
+            json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        log_stderr(f"VRAM gravada em: {caminho_vram}")
     if caminho_predicoes is not None:
         log_stderr(f"Predições gravadas em: {caminho_predicoes}")
     return 0
