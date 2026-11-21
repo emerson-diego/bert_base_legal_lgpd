@@ -204,7 +204,7 @@ Não separar artigos/incisos da **mesma** norma quando formam uma referência ú
 | PERIODO_TEMPO | Representa qualquer informação que indique data. **Data e dia da semana do mesmo dia = um span.** Inclui deícticos temporais (`ontem`, `hoje`, `amanhã`) quando ancoram evento no tempo. Ver regras detalhadas abaixo. | `01/01/2021`<br>`01/01/21`<br>`25 de dezembro de 2023`<br>`Dia 01/01/2021` (incluir a palavra dia)<br>`Mês de fevereiro`<br>`Ano de 2024`<br>`2023`<br>`Século X`<br>`abril`<br>`5 dias`<br>`ontem`<br>`hoje`<br>`amanhã`<br>`Data: 15 em 15 dias`<br>`de 1/1/2020 até 31/8/2021`<br>`01/01/2020 a 31/10/2020`<br>`de 06.06.2022 a novembro/2024`<br>`01/04/2022 SEXTA-FEIRA`<br>`20/06/2025 (sexta-feira)`<br>`sexta-feira` (sozinho) |
 | PIS | Programa de Integração Social (PIS/PASEP/NIT). Marcar **somente o número**; prefixos como `PIS`, `PIS:`, `PIS n.º`, `PIS/PASEP:`, `NIT:` ficam **fora** do span. | `012.34567.89-0`<br>`123.45678.90-1`<br>`12345678901` |
 | PORCENTAGEM | Valores percentuais que indicam uma proporção, fração ou taxa em relação a 100 | `10%`<br>`99,9%`<br>`0,5%`<br>`100%`<br>`25,75%`<br>`6%` (seis por cento) |
-| TELEFONE | Número de telefone, fax, celular ou ramal (interno), com ou sem DDD. Marcar **somente o número**; prefixos (`Telefone:`, `Fone:`, `WhatsApp:`, `Celular` etc.) ficam **fora** do span. Exceção: `ramal`/`Ramal` permanece no span (`ramal 205`). Ver regras detalhadas abaixo. | Ver seção detalhada abaixo |
+| TELEFONE | Número de telefone, fax, celular ou ramal (interno), com ou sem DDD. Marcar **somente o número**; prefixos (`Telefone:`, `Fone:`, `WhatsApp:`, `Celular`, `Ramal`, `ramal` etc.) ficam **fora** do span. Ver regras detalhadas abaixo. | Ver seção detalhada abaixo |
 | VALOR_MONETARIO | Valores financeiros em reais. Com `R$` ou, sem `R$`, só com contexto monetário. Ver regras detalhadas abaixo. | Ver seção detalhada abaixo |
 
 #### PERIODO_TEMPO — regras detalhadas
@@ -525,13 +525,11 @@ Não colar CRC + número SEI no mesmo span só porque estão na mesma frase (`c�
 
 Número de telefone, fax, celular ou **ramal** (interno), com ou sem DDD.
 
-Marcar **somente o número** (incluindo DDI `+55` e código de operadora `0xx83`). Prefixos de tipo ou canal (`Telefone:`, `Telefones:`, `Fone:`, `Fones:`, `Fax:`, `Tel.`, `Mobile:`, `Pbx:`, `Celular`, `WhatsApp:`, frases descritivas e dono/setor) ficam **fora** do span como contexto.
-
-**Única exceção:** para **ramal** (`ramal 205`, `Ramal 3043 7414`), a palavra `ramal` **entra no span**, pois 3–4 dígitos isolados são ambíguos com `NUMERO_GENERICO`.
+Marcar **somente o número** (incluindo DDI `+55` e código de operadora `0xx83`). Prefixos de tipo ou canal (`Telefone:`, `Telefones:`, `Fone:`, `Fones:`, `Fax:`, `Tel.`, `Mobile:`, `Pbx:`, `Celular`, `WhatsApp:`, `Ramal`, `ramal:`, frases descritivas e dono/setor) ficam **fora** do span como contexto.
 
 **Não entra no span**
 
-- Prefixos de tipo/canal: `Telefone:`, `Telefones:`, `Fone:`, `Fax:`, `Tel.`, `Mobile:`, `Pbx:`, `Celular:`, `WhatsApp:`
+- Prefixos de tipo/canal: `Telefone:`, `Telefones:`, `Fone:`, `Fax:`, `Tel.`, `Mobile:`, `Pbx:`, `Celular:`, `WhatsApp:`, `Ramal:`, `ramal`
 - Frase descritiva: `Telefone para contato:`, `Contato de WhatsApp:`, `contato telefônico n°`, `telefone número`, `telefone celular`
 - Dono/setor antes do número: `Telefone do SESMT (83)…`, `Telefone do RH: (83)…` → span só o número; o setor (`SESMT`, `CAPS`, `PAE`…) pode ser `ORGANIZACAO` à parte
 - Lixo de OCR/UI no fim: `(T)`, `(Fix) Wapp`, o sufixo `(WhatsApp)` ou `(telefone/WhatsApp)` depois do número
@@ -544,24 +542,24 @@ Marcar **somente o número** (incluindo DDI `+55` e código de operadora `0xx83`
 | `1191234-5678` | `[1191234-5678]` |
 | `Telefone: (81) 0000-0000` | `[(81) 0000-0000]` |
 | `Fone: (83) 0000-0001 / 0002` | `[(83) 0000-0001 / 0002]` |
-| `ramal 205` | `[ramal 205]` |
-| `Ramal 3043 7414` | `[Ramal 3043 7414]` |
+| `ramal 205` | `[205]` |
+| `Ramal 3043 7414` | `[3043 7414]` |
 
 Extensão de 3 a 5 dígitos após `/` na mesma linha permanece no **mesmo** span. `0002` sozinho sem prefixo/contexto de ramal/telefone não é TELEFONE.
 
-`Ramal` + dois grupos só com espaço → **um span**. Dois ramais só com separador explícito (`ramal 3043 / 7414`, `ramais 3043 e 7414`).
+`Ramal` + dois grupos só com espaço → **um span** (apenas os números: `[3043 7414]`). Dois ramais só com separador explícito (`ramal 3043 / 7414`, `ramais 3043 e 7414`).
 
 **Dois ou mais spans**
 
 | Texto | Spans |
 |-------|-------|
 | `Telefones: (83) 0000-0000,, (83) 0000-0001` | `[(83) 0000-0000]` e `[(83) 0000-0001]` |
-| `telefone (85) 99999-8888, ramal 123` | `[(85) 99999-8888]` e `[ramal 123]` |
+| `telefone (85) 99999-8888, ramal 123` | `[(85) 99999-8888]` e `[123]` |
 
 **Critério de split**
 
 1. Outro número **com DDD** → novo span.
-2. `ramal` + número depois de um telefone completo → novo span.
+2. Número de ramal depois de um telefone completo (com `ramal` fora do span) → novo span.
 3. Extensão curta (3–5 dígitos) após `/` → mesmo span.
 4. Dois grupos após `Ramal` separados só por espaço → mesmo span.
 

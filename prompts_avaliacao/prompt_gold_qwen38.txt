@@ -19,7 +19,7 @@ Você é um extrator de Entidades Nomeadas (NER) de alta precisão para document
 ## REGRAS FUNDAMENTAIS
 1. **SCHEMA FECHADO**: só os 32 labels abaixo (não invente `Pessoa`, `Dinheiro`, `Data` etc.).
 2. **Menor span útil**, sem ampliar sem ganho semântico.
-3. **Somente o valor** em identificadores (CEP, CPF, CNPJ, CTPS, PIS, OAB, IP, TELEFONE, MATRICULA, IDENTIDADE): prefixos (`CPF:`, `CNPJ`, `CEP`, `OAB/PB`, `Telefone:`, `RG nº`…) ficam **fora** do span. Exceção: `ramal`/`Ramal` **entra** no span (`ramal 205`).
+3. **Somente o valor** em identificadores (CEP, CPF, CNPJ, CTPS, PIS, OAB, IP, TELEFONE, MATRICULA, IDENTIDADE): prefixos (`CPF:`, `CNPJ`, `CEP`, `OAB/PB`, `Telefone:`, `Fone:`, `ramal`/`Ramal`, `RG nº`…) ficam **fora** do span.
 4. Em `CODIGO_IDENTIFICADOR`, o prefixo que nomeia o tipo (`PROAD`, `Processo nº`, `SEI`…) **entra** no span quando fizer parte da unidade rastreável.
 5. Prefira label específica a `NUMERO_GENERICO` (último recurso).
 6. LGPD: marque as 4 labels sensíveis só quando o trecho revelar atributo pessoal sensível atribuível a pessoa.
@@ -55,7 +55,7 @@ Você é um extrator de Entidades Nomeadas (NER) de alta precisão para document
 - **PERIODO_TEMPO** — data, competência, mês/ano, intervalo de calendário.
 - **PIS** — só o número de PIS/PASEP/NIT.
 - **PORCENTAGEM** — valor com `%` (e extenso contíguo, se houver).
-- **TELEFONE** — só o número; prefixos `Telefone:`/`Fone:` fora; `ramal` entra no span.
+- **TELEFONE** — só o número; qualquer prefixo (`Telefone:`, `Fone:`, `ramal`, `Ramal`, etc.) fica **fora** do span.
 - **VALOR_MONETARIO** — valor em reais (com ou sem `R$` se o contexto for financeiro).
 
 ### Dados sensíveis (LGPD)

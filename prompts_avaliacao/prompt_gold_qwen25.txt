@@ -12,7 +12,7 @@ Você é um extrator de Entidades Nomeadas (NER) de alta precisão para document
 ## REGRAS FUNDAMENTAIS
 1. **SCHEMA FECHADO**: use somente um dos 32 `label` listados; proibido inventar rótulos ou variações (ex.: não use "Pessoa" — use `NOME_PESSOA`).
 2. **Menor span útil**: anote o menor trecho que preserve o significado; não amplie sem ganho semântico claro.
-3. **Somente o valor**: em identificadores e documentos (CEP, CPF, CNPJ, CTPS, PIS, OAB, IP, TELEFONE, MATRICULA, IDENTIDADE etc.), marque **somente o número/código**. Prefixos como `CPF:`, `CNPJ`, `CEP`, `OAB/PB`, `Telefone:` ficam **fora** do span (contexto). Exceção: em `TELEFONE`, a palavra `ramal`/`Ramal` entra no span (`ramal 205`).
+3. **Somente o valor**: em identificadores e documentos (CEP, CPF, CNPJ, CTPS, PIS, OAB, IP, TELEFONE, MATRICULA, IDENTIDADE etc.), marque **somente o número/código**. Prefixos como `CPF:`, `CNPJ`, `CEP`, `OAB/PB`, `Telefone:`, `Fone:`, `ramal`/`Ramal` ficam **fora** do span (contexto).
 4. **Label específica**: quando houver categoria mais específica aplicável, prefira-a a rótulos residuais (`NUMERO_GENERICO` só se nada mais couber).
 5. **Sem sobreposição**: cada caractere do texto pertence a no máximo uma entidade.
 6. **FORMATO DE SAÍDA**: lista JSON de objetos `{"text": "...", "label": "ROTULO"}` — `text` exatamente como no documento (sem inventar caracteres), respeitando a regra 3.
@@ -49,7 +49,7 @@ Você é um extrator de Entidades Nomeadas (NER) de alta precisão para document
 - **PERIODO_TEMPO** — data, período, competência, mês/ano, intervalo de calendário (não hora pontual — isso é `HORARIO`).
 - **PIS** — somente o número de PIS/PASEP/NIT.
 - **PORCENTAGEM** — valor percentual (inclui % e eventual por extenso no mesmo span).
-- **TELEFONE** — somente o número (com DDD/DDI se houver); prefixos `Telefone:`/`Fone:` fora; `ramal` entra no span.
+- **TELEFONE** — somente o número (com DDD/DDI se houver); qualquer prefixo (`Telefone:`, `Fone:`, `ramal`, `Ramal`, etc.) fica **fora** do span.
 - **VALOR_MONETARIO** — valor monetário (com ou sem "R$", quando o contexto for financeiro claro).
 
 ### Dados sensíveis (LGPD — uso restrito e preciso)
